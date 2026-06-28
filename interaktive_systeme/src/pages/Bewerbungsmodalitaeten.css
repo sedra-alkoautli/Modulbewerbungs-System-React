@@ -1,0 +1,161 @@
+/*
+Beschreibung
+*/
+.beschreibung-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+
+.beschreibung-grid label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:600;
+}
+
+
+.beschreibung-grid input,
+.beschreibung-grid select,
+.beschreibung-grid textarea{
+    width:100%;
+    padding:10px;
+
+    border:1px solid #d6d6d6;
+    border-radius:4px;
+
+    box-sizing:border-box;
+}
+
+
+.full{
+    grid-column:1 / span 2;
+}
+
+
+textarea{
+    resize:vertical;
+}
+
+.image-upload{
+    display:flex;
+    align-items:flex-start;
+    gap:20px;
+}
+
+.image-preview{
+    width:180px;
+    height:120px;
+    object-fit:cover;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+
+/*
+Semester
+*/
+.semester-box {
+  position: relative;
+  border: 1px solid #33cfff;
+  border-radius: 4px;
+  padding: 20px;
+  margin-bottom: 20px;
+  background: white;
+}
+
+.semester-box legend {
+  position: absolute;
+  top: -9px;
+  left: 12px;
+
+  padding: 0 6px;
+  background: white;
+  color: #33cfff;
+  font-weight: 500;
+}
+
+.semester-box label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+
+/*
+Organisation
+*/
+
+.organisation-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.organisation-grid label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:600;
+}
+
+.organisation-grid input{
+    width:100%;
+    padding:10px;
+
+    border:1px solid #d6d6d6;
+    border-radius:4px;
+
+    box-sizing:border-box;
+}
+
+.organisation-grid small{
+    display:block;
+    margin-top:6px;
+
+    color:#777;
+    font-size:12px;
+}
+
+.full{
+    grid-column:1 / span 2;
+}
+
+
+/*
+Bewerbungmodalitäten
+*/
+.bewerbung-box{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+
+.bewerbung-box textarea,
+.bewerbung-box input[type=text]{
+    width:100%;
+    padding:10px;
+    border:1px solid #d6d6d6;
+    border-radius:4px;
+    box-sizing:border-box;
+}
+
+
+.indent{
+    margin-left:25px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+
+.bewerbung-box h4{
+    margin-top:20px;
+    margin-bottom:5px;
+}
+
+textarea:disabled,
+input:disabled {
+    background-color: #f3f4f6;
+    color: #888;
+    cursor: not-allowed;
+}
