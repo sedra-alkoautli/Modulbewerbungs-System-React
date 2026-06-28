@@ -1,0 +1,269 @@
+.bmi-section {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 30px;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 250px;
+}
+
+.options select {
+  margin-top: 8px;
+  padding: 5px;
+}
+
+.options p {
+  font-size: 12px;
+  color: #666;
+  margin: 0;
+}
+
+.study-box {
+  position: relative;
+  border: 1px solid #33cfff;
+  border-radius: 4px;
+  padding: 20px;
+  margin-bottom: 20px;
+  background: white;
+}
+
+.study-title {
+  position: absolute;
+  top: -9px;
+  left: 12px;
+
+  padding: 0 6px;
+  background: white;
+  color: #33cfff;
+  font-weight: 500;
+}
+
+.bmt-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.options-bmt {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.radio-row-bmt {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.radio-row-bmt label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.wahlpflicht-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.main-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+
+.bmt-row{
+
+display:flex;
+
+gap:30px;
+
+margin-bottom:30px;
+
+}
+
+
+.bmt-columns{
+
+display:flex;
+
+gap:40px;
+
+align-items:flex-start;
+
+}
+
+
+.checkbox-item{
+
+display:flex;
+
+align-items:center;
+
+gap:6px;
+
+}
+
+
+
+.radio-block{
+
+display:flex;
+
+align-items:center;
+
+gap:24px;
+
+}
+
+
+
+.radio-options{
+
+display:flex;
+
+gap:18px;
+
+}
+
+
+.radio-options label{
+
+display:flex;
+
+align-items:center;
+
+gap:6px;
+
+}
+
+
+
+.checkbox-select{
+
+display:flex;
+
+flex-direction:column;
+
+gap:8px;
+
+min-width:260px;
+
+}
+
+
+.checkbox-select label{
+
+display:flex;
+
+align-items:center;
+
+gap:6px;
+
+}
+
+
+.checkbox-select select{
+
+padding:5px;
+
+}
+
+
+.checkbox-select p{
+
+font-size:12px;
+
+margin:0;
+
+color:#666;
+
+}
+
+
+
+.year{
+
+width:60px;
+
+font-weight:bold;
+
+color:#666;
+
+padding-top:4px;
+
+}
+
+/*
+BTB
+*/
+.indent{
+    margin-left:25px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+/*
+  BMI
+*/
+.bmi-row {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 20px;
+
+}
+
+.bmi-year{
+    font-weight: bold;
+    color: #666;
+}
+
+.bmi-content{
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    gap: 10px 30px;
+}
+
+.bmi-content label{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* BMT */
+.bmt-content{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.bmt-line{
+    display:flex;
+    align-items:center;
+    gap:24px;
+    flex-wrap:wrap;
+}
+
+.bmt-line label{
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+.bmt-section{
+    display:flex;
+    flex-direction:column;
+    gap:30px;
+}

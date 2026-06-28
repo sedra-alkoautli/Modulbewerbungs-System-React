@@ -1,0 +1,50 @@
+/*
+Search box
+*/
+.module-search-box{
+    position: relative;
+    max-width: 500px;
+}
+
+.module-search-box input{
+    width:100%;
+    padding:10px 14px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:14px;
+}
+
+.module-list{
+    position:absolute;
+    top:100%;
+    left:0;
+    right:0;
+
+    max-height:250px;
+    overflow-y:auto;
+
+    background:white;
+    border:1px solid #ddd;
+    border-top:none;
+
+    border-radius:0 0 6px 6px;
+
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+
+    z-index:100;
+}
+
+.module-list-item{
+    width:100%;
+    padding:10px 14px;
+
+    border:none;
+    background:white;
+
+    text-align:left;
+    cursor:pointer;
+}
+
+.module-list-item:hover{
+    background:#eef8ff;
+}
