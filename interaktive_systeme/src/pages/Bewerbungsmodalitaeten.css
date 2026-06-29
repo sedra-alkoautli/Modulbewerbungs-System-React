@@ -91,6 +91,7 @@ Organisation
     gap:20px;
 }
 
+
 .organisation-grid label{
     display:block;
     margin-bottom:6px;
@@ -117,6 +118,40 @@ Organisation
 
 .full{
     grid-column:1 / span 2;
+}
+
+.plaetze-row {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.checkbox-label {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    margin: 0 !important;
+    white-space: nowrap;
+}
+
+.checkbox-label input {
+    width: auto;
+    margin: 0;
+}
+
+.number-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.number-field label {
+    margin: 0;
+    white-space: nowrap;
+}
+
+.number-field input {
+    width: 80px;
 }
 
 
