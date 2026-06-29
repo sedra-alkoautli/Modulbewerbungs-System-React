@@ -24,7 +24,10 @@ function ModuleSearch({
             <input
                 type="text"
                 value={moduleQuery}
-                onChange={(e) => setModuleQuery(e.target.value)}
+                onChange={(e) => {
+                    setModuleQuery(e.target.value);
+                    setSelectedModule(null);
+                }}
                 onFocus={() => setShowSuggestions(true)}
                 placeholder="Modulnamen eingeben"
             />

@@ -158,6 +158,7 @@ const change = (e) => {
                     <input
                         name="pruefArt"
                         value={beschreibung.pruefArt}
+                        disabled={isMhbModule}
                         onChange={change}
                     />
                 </div>
@@ -167,6 +168,7 @@ const change = (e) => {
                     <input
                         name="pruefVorraussetzung"
                         value={beschreibung.pruefVorraussetzung}
+                        disabled={isMhbModule}
                         onChange={change}
                     />
                 </div>

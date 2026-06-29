@@ -33,7 +33,6 @@ function WahlpflichtFormular({
                     setModuleQuery={setModuleQuery}
                     selectedModule={selectedModule}
                     setSelectedModule={setSelectedModule}
-
                 />
             )}
 
@@ -202,39 +201,22 @@ function WahlpflichtFormular({
 
                                 {/* Zeile 1 */}
                                 <div className="bmt-line">
-
                                     <label>
                                         <input
                                             type="checkbox"
                                             name="bmtWpAktiv2018"
                                             checked={projekt.bmtWpAktiv2018}
-                                            onChange={change}
-                                        />
-                                        Wahlpflichtmodul 2-4 als
-                                    </label>
+                                            onChange={(e) => {
+                                                const checked = e.target.checked;
 
-                                    <label>
-                                        <input
-                                            type="radio"
-                                            name="bmtWpTyp2018"
-                                            value="Fachmodul"
-                                            checked={projekt.bmtWpTyp2018 === "Fachmodul"}
-                                            onChange={change}
-                                            disabled={!projekt.bmtWpAktiv2018}
+                                                setProjekt(prev => ({
+                                                    ...prev,
+                                                    bmtWpAktiv2018: checked,
+                                                    bmtWpTyp2018: checked ? "Wahlmodul" : ""
+                                                }));
+                                            }}
                                         />
-                                        Fachmodul
-                                    </label>
-
-                                    <label>
-                                        <input
-                                            type="radio"
-                                            name="bmtWpTyp2018"
-                                            value="Wahlmodul"
-                                            checked={projekt.bmtWpTyp2018 === "Wahlmodul"}
-                                            onChange={change}
-                                            disabled={!projekt.bmtWpAktiv2018}
-                                        />
-                                        Wahlmodul
+                                        Wahlpflichtmodul 2-4 als Wahlmodul
                                     </label>
 
                                 </div>

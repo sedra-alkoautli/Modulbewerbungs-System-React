@@ -244,6 +244,15 @@ function NewModule() {
     }
   };
 
+    const examTypeMapping = {
+        project: "Projekt",
+        portfolio: "Portfolio",
+        written_exam: "Klausur",
+        oral_exam: "Mündliche Prüfung",
+        bachelor_thesis_and_colloquium: "Bachelor Thesis",
+        research_paper: "Forschungsarbeit"
+    };
+
   //Speichern
   const buildModule = () => ({
       id: editingId ?? crypto.randomUUID(),
@@ -473,7 +482,7 @@ function NewModule() {
   }
 
 
-  //Semester, Beschreibung ändern nach API
+  //Semester, Beschreibung etc. ändern nach API
   useEffect(() => {
 
       if (!selectedModule) return;
@@ -496,8 +505,6 @@ function NewModule() {
       //Richtige Box anticken
       const ids = selectedModule.module.offeredInCatalogues
           .map(c => c.catalogueId);
-
-      //console.log(ids);
 
       setProjekt(prev => ({
           ...prev,
@@ -583,13 +590,18 @@ function NewModule() {
       });
 
       // Beschreibung aktualisieren
+        const pruefVorraussetzung = selectedModule.module.examAttendanceConditionGerman || "";
+        const pruefArt = examTypeMapping[selectedModule.module.examType] ?? "";
+
       setBeschreibung(prev => ({
           ...prev,
           titel: selectedModule.module.nameGerman || "",
           kurzTitel: selectedModule.module.abbreviationGerman || "",
           zeugnistitel:
               `${selectedModule.moduleNumber ?? ""} ${selectedModule.module.nameGerman ?? ""}`.trim(),
-          pruefer
+          pruefer,
+          pruefVorraussetzung,
+          pruefArt
       }));
 
   }, [selectedModule]);
@@ -600,27 +612,39 @@ function NewModule() {
 
     <div className="module-page">
         <aside className="sidebar">
-        {steps.map((step, index) => {
-            if (angebotTyp === "" && index > 0) return null;
+            {steps.map((step, index) => {
 
-            return (
-            <div
-                key={index}
-                className={`step ${
-                currentStep === index ? "active" : ""
-                }`}
-                onClick={() => setCurrentStep(index)}
-            >
-                <div className="step-circle">{index + 1}</div>
+                if (
+                    index > 0 &&
+                    (
+                        angebotTyp === "" ||
+                        (angebotTyp === "mhb" && !selectedModule)
+                    )
+                ) {
+                    return null;
+                }
 
-                <div className="step-content">
-                <h4>{step.title}</h4>
-                <p>{step.subtitle}</p>
-                </div>
-            </div>
-            );
-        })}
+                return (
+                    <div
+                        key={index}
+                        className={`step ${
+                            currentStep === index ? "active" : ""
+                        }`}
+                        onClick={() => setCurrentStep(index)}
+                    >
+                        <div className="step-circle">
+                            {index + 1}
+                        </div>
+
+                        <div className="step-content">
+                            <h4>{step.title}</h4>
+                            <p>{step.subtitle}</p>
+                        </div>
+                    </div>
+                );
+            })}
         </aside>
+
       <main className="form-content">
         <div className="topbar">
             <button
