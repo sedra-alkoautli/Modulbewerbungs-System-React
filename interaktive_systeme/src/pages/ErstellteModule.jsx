@@ -46,26 +46,26 @@ function ErstellteModule() {
 
                     <div className="module-main">
 
-                        <h3>{module.beschreibung.titel}</h3>
+                        <h3>{module.beschreibung.titel || "Titel nicht gesetzt"}</h3>
 
                         <div className="module-prof">
-                            {module.beschreibung.pruefer}
+                            {module.beschreibung.pruefer || "Prüfer nicht gesetzt"}
                         </div>
 
                         <p className="module-text">
-                            {module.beschreibung.kurzbeschreibung}
+                            {module.beschreibung.kurzbeschreibung || "Keine Kurzbeschreibung vorhanden"}
                         </p>
 
                         <div className="module-bottom">
 
                             <div>
                                 <strong>Termine</strong><br />
-                                {module.organisation.termine}
+                                {module.organisation.termine || "Termin nicht angegeben"}
                             </div>
 
                             <div>
                                 <strong>Ort</strong><br />
-                                {module.organisation.ort}
+                                {module.organisation.ort || "Ort nicht angegeben"}
                             </div>
 
                             <div className="module-actions">
