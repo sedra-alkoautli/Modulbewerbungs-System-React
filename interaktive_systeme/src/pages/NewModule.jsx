@@ -8,10 +8,13 @@ import Beschreibung from "./Beschreibung";
 import Semester from "./Semester";
 import Organisation from "./Organisation";
 import Bewerbungsmodalitaeten from "./Bewerbungsmodalitaeten"
+import Vorschau from "./Vorschau";
 
 function NewModule() {
 
   const navigate = useNavigate();
+
+  const [showPreview, setShowPreview] = useState(false);
 
   //MHB oder Projekt
   const [angebotTyp, setAngebotTyp] = useState("");
@@ -74,7 +77,8 @@ function NewModule() {
       erstesTreffen: "",
       min: 0,
       max: 0,
-      anmerkung: ""
+      anmerkung: "",
+      keineBeschraenkung: false
   };
 
   const initialBewerbung = {
@@ -656,7 +660,7 @@ function NewModule() {
 
             <button
                 className="btn btn-third"
-                onClick={() => console.log("Vorschau")}
+                onClick={() => setShowPreview(true)}
             >
                 Vorschau
             </button>
@@ -758,6 +762,19 @@ function NewModule() {
               />
             </>
           )}
+
+            {showPreview && (
+                <Vorschau
+                    angebotTyp={angebotTyp}
+                    projekt={projekt}
+                    semester={semester}
+                    beschreibung={beschreibung}
+                    organisation={organisation}
+                    bewerbung={bewerbung}
+                    onClose={() => setShowPreview(false)}
+                />
+            )}
+
 
            <div className="bottombar">
               <button
