@@ -69,6 +69,15 @@ function ErstellteModule() {
                             </div>
 
                             <div className="module-actions">
+
+
+                                <button
+                                    className="btn btn-secondary"
+                                    onClick={() => navigate(`/bewerbungen/${module.id}`)}
+                                >
+                                    Bewerbungen
+                                </button>
+
                                 <button
                                     className="btn btn-primary"
                                     onClick={() => navigate(`/newModule/${module.id}`)}
