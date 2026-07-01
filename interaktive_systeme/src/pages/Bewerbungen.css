@@ -1,0 +1,90 @@
+.bewerbungen-container{
+    max-width:1100px;
+    margin:40px auto;
+    padding:20px;
+}
+
+.bewerbungen-header{
+    margin-bottom:30px;
+}
+
+.bewerbungen-header h1{
+    margin-bottom:5px;
+}
+
+.bewerbungen-header h2{
+    color:#666;
+    font-weight:500;
+}
+
+.bewerbungen-stats{
+    display:flex;
+    gap:20px;
+    margin:25px 0;
+}
+
+.stat-card{
+    flex:1;
+    background:white;
+    border-radius:10px;
+    padding:20px;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+    text-align:center;
+}
+
+.stat-card h3{
+    margin:0;
+    color:#777;
+    font-size:15px;
+}
+
+.stat-card p{
+    margin-top:10px;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.bewerbung-card{
+    background:white;
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:20px;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+
+.bewerbung-card h3{
+    margin-top:0;
+    margin-bottom:15px;
+}
+
+.bewerbung-card p{
+    margin:8px 0;
+}
+
+.status{
+    display:inline-block;
+    padding:6px 12px;
+    border-radius:20px;
+    font-weight:bold;
+    color:white;
+}
+
+.status.angenommen{
+    background:#2e7d32;
+}
+
+.status.abgelehnt{
+    background:#c62828;
+}
+
+.bewerbung-buttons{
+    display:flex;
+    gap:12px;
+    margin-top:20px;
+}
+
+.bottom-buttons{
+    margin-top:40px;
+    display:flex;
+    justify-content:right;
+}
