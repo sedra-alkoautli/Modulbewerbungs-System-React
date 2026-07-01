@@ -112,10 +112,12 @@ function Vorschau({
 
                         <p>
                             <strong>Plätze</strong><br />
-
-                            {organisation.keineBeschraenkung
+                            {(organisation.keineBeschraenkung ||
+                            (organisation.min === 0 && organisation.max === 0))
                                 ? "Keine Beschränkung"
-                                : `${organisation.min} - ${organisation.max}`}
+                                : organisation.min === organisation.max
+                                    ? `Für bis zu ${organisation.min} Teilnehmende`
+                                    : `Für ${organisation.min} - ${organisation.max} Teilnehmende`}
                         </p>
 
                         <p>
