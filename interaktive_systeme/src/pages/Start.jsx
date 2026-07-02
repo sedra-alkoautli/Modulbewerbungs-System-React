@@ -34,6 +34,13 @@ function Start() {
                     </div>
                 </button>
 
+                 <button
+                    className="btn btn-secondary"
+                    onClick={() => navigate("/")}
+                >
+                    Zurück
+                </button>
+
             </div>
 
         </div>
