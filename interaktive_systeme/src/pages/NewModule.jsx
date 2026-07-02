@@ -525,7 +525,7 @@ function NewModule() {
               bmiWpmMab: ids.includes(71),       //71 == WPM Medien A/B == bmiWpmMab
               
 
-              bmiItp12018: selectedModule.module.nameGerman === "Informatikprojekt 1",
+              bmiItp12018: selectedModule.module.nameGerman === "Informatikprojekt 1",  
               bmiItp22018: selectedModule.module.nameGerman === "Informatikprojekt 2",
               bmiItp12025: selectedModule.module.nameGerman === "Informatikprojekt 1",
               bmiItp22025: selectedModule.module.nameGerman === "Informatikprojekt 2",
