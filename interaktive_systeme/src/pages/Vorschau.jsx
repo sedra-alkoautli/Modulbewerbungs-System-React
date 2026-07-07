@@ -127,7 +127,7 @@ function Vorschau({
 
                         <p>
                             <strong>Semester</strong><br />
-                            {getSemesterText(semester)}
+                            {getSemesterText(semester) || "-"}
                         </p>
 
                         <p>
@@ -143,10 +143,12 @@ function Vorschau({
 
                         <br />
 
-                        <p>
-                            <strong>Prüfungsform:</strong>{" "}
-                            {beschreibung.pruefArt}
-                        </p>
+                        {beschreibung.pruefArt && (
+                            <p>
+                                <strong>Prüfungsform:</strong>{" "}
+                                {beschreibung.pruefArt}
+                            </p>
+                        )}
 
                         {beschreibung.pruefVorraussetzung && (
                             <p>
