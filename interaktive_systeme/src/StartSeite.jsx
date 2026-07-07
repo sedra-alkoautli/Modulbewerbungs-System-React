@@ -32,7 +32,7 @@ function StartSeite() {
 
                 <button
                     className="landing-button"
-                    onClick={() => navigate("/StartStudierende")}
+                    onClick={() => navigate("/Overview")}
                 >
                      Studierende
                 </button>
