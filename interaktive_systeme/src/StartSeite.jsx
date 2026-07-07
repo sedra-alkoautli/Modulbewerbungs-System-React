@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
+import "./StartSeite.css";
 
 function StartSeite() {
 
@@ -17,26 +18,42 @@ function StartSeite() {
     return (
         <div className="landing-container">
 
-            <h1>Modulverwaltung</h1>
+            <h1>Wahlprozess im FB Medien durchspielen als...</h1>
 
-            <p>Bitte wählen Sie Ihren Bereich.</p>
+            <p>Wähle deine Rolle und den aktuellen Stand im Bewerbungsprozess.</p>
 
             <div className="landing-buttons">
 
                 <button
                     className="landing-button"
-                    onClick={() => navigate("/Start")}
-                >
-                     Lehrende
+                    onClick={() => navigate("/Start")}>
+                    <img
+                        src="/images/professor.jpg"
+                        alt="Professor"
+                        className="landing-card-image"
+                    />
+
+                    <div className="landing-card-content">
+                        <h2>Lehrende</h2>
+                        <p>Prof. Quackus</p>
+                    </div>
+                    <span className="landing-card-arrow">→</span>
                 </button>
 
                 <button
                     className="landing-button"
-                    onClick={() => navigate("/StartStudierende")}
-                >
-                     Studierende
+                    onClick={() => navigate("/StartStudierende")}>
+                    <img
+                        src="/images/student.jpg"
+                        alt="Studierende"
+                        className="landing-card-image"
+                    />
+                    <div className="landing-card-content">
+                        <h2>Studierende</h2>
+                        <p>Fridolin Quack</p>
+                    </div>
+                    <span className="landing-card-arrow">→</span>
                 </button>
-
             </div>
 
             <div>

@@ -5,6 +5,7 @@ import ErstellteModule from "./pages/ErstellteModule";
 import Bewerbungen from "./pages/Bewerbungen";
 import StartStudierende from "./pages_studieren/StartStudierende"
 import StartSeite from "./StartSeite"; 
+import "./App.css";
 
 function App() {
   return (

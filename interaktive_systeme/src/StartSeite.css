@@ -1,0 +1,123 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #eaf3ff;
+}
+
+
+.landing-container {
+  min-height: 100vh;
+  margin: 24px;
+  padding: 40px 70px;
+  background: #fafcff;
+  border-radius: 18px;
+  text-align: center;
+}
+
+.landing-container h1 {
+  font-size: 42px;
+  line-height: 1.1;
+  margin: 0 0 36px;
+}
+
+.landing-container > p {
+  font-size: 21px;
+  margin-bottom: 42px;
+}
+
+.landing-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 220px;
+  margin-bottom: 42px;
+}
+
+.landing-button {
+  width: 360px;
+  height: 165px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 28px;
+  background: white;
+  border: 1.5px solid #d8e3f5;
+  border-radius: 22px;
+  cursor: pointer;
+  text-align: left;
+  transition: 0.2s ease;
+}
+
+.landing-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(70, 120, 200, 0.15);
+  border-color: #6aa1ff;
+}
+
+.landing-button {
+  position: relative;
+  width: 420px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 28px 70px 28px 28px; /* rechts mehr Platz */
+  background: white;
+  border: 2px solid #e8edf7;
+  border-radius: 24px;
+  cursor: pointer;
+  text-align: left;
+  transition: all .25s ease;
+
+}
+.landing-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 35px rgba(0,0,0,.15);
+    border-color: #4a90e2;
+}
+
+.landing-card-image {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #edf2fa;
+}
+
+.landing-card-content {
+    flex: 1;
+}
+
+.landing-card-content h2 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #111;
+}
+
+.landing-card-content p {
+    margin-top: 6px;
+    font-size: 1.1rem;
+    color: #6b7280;
+}
+
+
+
+.landing-card-arrow {
+    position: absolute;
+    top: 50%;
+    right: 24px;
+
+    transform: translateY(-50%);
+
+    font-size: 2rem;
+    color: #4a90e2;
+    transition: transform 0.2s ease;
+}
+
+.landing-button:hover .landing-card-arrow {
+    transform: translateY(-50%) translateX(6px);
+}
+
