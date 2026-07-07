@@ -44,8 +44,6 @@ function StartSeite() {
                     className="landing-button"
                     onClick={() => navigate("/Overview")}
                 >
-                     Studierende
-                    onClick={() => navigate("/StartStudierende")}>
                     <img
                         src="/images/student.jpg"
                         alt="Studierende"
