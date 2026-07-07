@@ -4,14 +4,14 @@ import { useNavigate } from "react-router-dom";
 import {useState, useEffect} from "react";
 import Bewerbungsdashboard from "../components/Bewerbungsdashboard";
 
+
 function Overview() {
 
   const navigate = useNavigate();
   
   return (
     <>
-      <Bewerbungsdashboard />
-      <WahlangeboteListe />
+    <Bewerbungsdashboard />
       <button
           className="landing-button"
           onClick={() => navigate("/BewerbungsDetail")}

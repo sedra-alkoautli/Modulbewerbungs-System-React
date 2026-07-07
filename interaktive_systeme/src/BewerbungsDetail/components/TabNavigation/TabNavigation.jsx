@@ -14,6 +14,10 @@ const tabs = [
     label: "Vertiefung B",
   },
   {
+    id: "indivVertiefung",
+    label: "Individuelle Vertiefung",
+  },
+  {
     id: "offeneModule",
     label: "offen gelassene Module",
   },

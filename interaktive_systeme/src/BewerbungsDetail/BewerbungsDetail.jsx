@@ -12,6 +12,8 @@ import styles from "./BewerbungsDetail.module.css";
 
 import { useNavigate } from "react-router-dom";
 
+import OffeneModule from "./components/OffeneModule";
+
 function BewerbungsDetail() {
 
   const navigate = useNavigate();
@@ -292,6 +294,10 @@ const beworbeneModulIds = bewerbungen.map(
         onTabWechsel={setAktiverBereich}
       />
 
+      {aktiverBereich === "offeneModule" ? (
+        <OffeneModule />
+      ) : (
+
       <div className={styles.inhalt}>
         <section className={styles.linkeSpalte}>
           {sichtbareBewerbungen.length > 0 ? (
@@ -333,6 +339,7 @@ const beworbeneModulIds = bewerbungen.map(
           />
         </section>
       </div>
+      )}
             <button onClick={() => navigate("/Overview")}>
                 Zurück
             </button>

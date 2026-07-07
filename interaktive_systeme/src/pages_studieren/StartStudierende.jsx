@@ -1,4 +1,6 @@
 import { useNavigate } from "react-router-dom";
+import Bewerbungsdashboard from "./components/Bewerbungsdashboard";
+import WahlangeboteListe from "./components/WahlangeboteListe";
 
 function Studierende() {
 
@@ -16,7 +18,6 @@ function Studierende() {
     return (
         <>
             <h1>Studierende</h1>
-
 
             //Ausgabe von Modulen
             {modules.map(modul => (

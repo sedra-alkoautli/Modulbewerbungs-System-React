@@ -6,6 +6,7 @@ export const mockBewerbungen = [
     motivationsschreiben: "",
     gruppenwunsch: "",
     status: "entwurf",
+    vertiefung: "vertiefungA",
   },
   {
     id: "bewerbung-2",
@@ -14,5 +15,6 @@ export const mockBewerbungen = [
     motivationsschreiben: "",
     gruppenwunsch: "",
     status: "entwurf",
+    vertiefung: "vertiefungA",
   },
 ];
