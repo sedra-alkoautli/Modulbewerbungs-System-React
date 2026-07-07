@@ -798,4 +798,3 @@ function NewModule() {
 }
 
 export default NewModule;
-
