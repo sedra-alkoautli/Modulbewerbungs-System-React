@@ -1,13 +1,13 @@
 import { useState } from "react";
 import "./ModuleSearch.css";
 
-function ModuleSearch({
-    mhbModules,
-    moduleQuery,
-    setModuleQuery,
-    selectedModule,
-    setSelectedModule
-}) {
+    function ModuleSearch({
+        mhbModules,
+        moduleQuery,
+        setModuleQuery,
+        selectedModule,
+        setSelectedModule
+    }) {
 
     const filteredModules = mhbModules.filter(modul =>
         modul.module.nameGerman
@@ -48,7 +48,6 @@ function ModuleSearch({
                         >
                             {modul.module.nameGerman}
                         </button>
-                        
                     ))}
                 </div>
             )}

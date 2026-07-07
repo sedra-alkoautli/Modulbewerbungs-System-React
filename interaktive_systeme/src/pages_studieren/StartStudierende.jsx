@@ -8,7 +8,7 @@ function Studierende() {
     const bewerbungsphase =
         localStorage.getItem("bewerbungsphase") || "vor";
         
-    // Module von Lehrenden laden
+    //Module von Lehrenden laden
     const modules = JSON.parse(
         localStorage.getItem("modules") || "[]"
     );
@@ -18,7 +18,7 @@ function Studierende() {
             <h1>Studierende</h1>
 
 
-            // Ausgabe von Modulen
+            //Ausgabe von Modulen
             {modules.map(modul => (
                 <pre key={modul.id}>
                     {JSON.stringify(modul, null, 2)}

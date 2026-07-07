@@ -312,7 +312,7 @@ function NewModule() {
           `draft-${editingId ?? "new"}`
       );
 
-      navigate("/");
+      navigate("/Start");
   };
 
   useEffect(() => {
@@ -404,7 +404,7 @@ function NewModule() {
     );
 
     // Zurück zum Menü
-    navigate("/");
+    navigate("/Start");
   };
 
   //API aufrufen und weitergeben
@@ -798,4 +798,3 @@ function NewModule() {
 }
 
 export default NewModule;
-
