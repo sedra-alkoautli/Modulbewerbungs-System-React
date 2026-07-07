@@ -102,7 +102,7 @@ function ErstellteModule() {
             <div className="bottombar">
                 <button
                     className="btn btn-secondary"
-                    onClick={() => navigate("/")}
+                    onClick={() => navigate("/Start")}
                 >
                     Zurück zum Menü
                 </button>
