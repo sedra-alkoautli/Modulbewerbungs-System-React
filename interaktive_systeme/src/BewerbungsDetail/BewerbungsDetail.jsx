@@ -1,20 +1,20 @@
 import { useState } from "react";
-
 import ModulBrowser from "./components/ModulBrowser/ModulBrowser";
 import BewerbungsListe from "./components/BewerbungsListe/BewerbungsListe";
 import SpeichernButton from "./components/SpeichernButton/SpeichernButton";
 import TabNavigation from "./components/TabNavigation/TabNavigation";
 import { mockModules } from "./data/mockModules";
-import { mockBewerbungen } from "./data/mockBewerbungen";
-
 import useFavoriten from "./hooks/useFavoriten";
 import styles from "./BewerbungsDetail.module.css";
-
 import { useNavigate } from "react-router-dom";
-
 import OffeneModule from "./components/OffeneModule";
 
-function BewerbungsDetail() {
+function BewerbungsDetail({
+  bewerbungen,
+  onHinzufuegen,
+  onAktualisieren,
+  onLoeschen
+}) {
 
   const navigate = useNavigate();
   
@@ -24,24 +24,6 @@ function BewerbungsDetail() {
 
   const [aktiverBereich, setAktiverBereich] =
   useState("vertiefungA");
-
-  const [bewerbungen, setBewerbungen] = useState(() => {
-    try {
-      const gespeicherteBewerbungen =
-        localStorage.getItem("bewerbungen");
-
-      if (gespeicherteBewerbungen) {
-        return JSON.parse(gespeicherteBewerbungen);
-      }
-    } catch (fehler) {
-      console.error(
-        "Gespeicherte Bewerbungen konnten nicht geladen werden:",
-        fehler
-      );
-    }
-
-    return mockBewerbungen;
-  });
 
   function bereichDerBewerbung(bewerbung) {
     const modul = mockModules.find(
@@ -90,57 +72,33 @@ function BewerbungsDetail() {
     status: "entwurf",
   };
 
-  setBewerbungen((vorherigeBewerbungen) => [
-    ...vorherigeBewerbungen,
-    neueBewerbung,
-  ]);
+  onHinzufuegen(neueBewerbung);
 }
 
   function bewerbungsFeldAendern(
+  bewerbungId,
+  feldName,
+  neuerWert
+){
+  onAktualisieren(
     bewerbungId,
     feldName,
     neuerWert
-  ) {
-    setBewerbungen((vorherigeBewerbungen) =>
-      vorherigeBewerbungen.map((bewerbung) =>
-        bewerbung.id === bewerbungId
-          ? {
-              ...bewerbung,
-              [feldName]: neuerWert,
-            }
-          : bewerbung
-      )
-    );
-  }
+  );
+}
 
-  function bewerbungZurueckziehen(bewerbungId) {
-    const bestaetigt = window.confirm(
-      "Möchtest du diese Bewerbung wirklich zurückziehen?"
-    );
+  function bewerbungZurueckziehen(bewerbungId){
 
-    if (!bestaetigt) {
-      return;
-    }
+ const bestaetigt = window.confirm(
+   "Möchtest du diese Bewerbung wirklich zurückziehen?"
+ );
 
-    setBewerbungen((vorherigeBewerbungen) => {
-      const verbleibendeBewerbungen =
-        vorherigeBewerbungen.filter(
-          (bewerbung) =>
-            bewerbung.id !== bewerbungId
-        );
+ if(!bestaetigt){
+   return;
+ }
 
-      return verbleibendeBewerbungen
-        .sort(
-          (bewerbungA, bewerbungB) =>
-            bewerbungA.prioritaet -
-            bewerbungB.prioritaet
-        )
-        .map((bewerbung, index) => ({
-          ...bewerbung,
-          prioritaet: index + 1,
-        }));
-    });
-  }
+ onLoeschen(bewerbungId);
+}
 
     function bewerbungsPrioritaetAendern(
       bewerbungId,
@@ -248,16 +206,10 @@ function BewerbungsDetail() {
 
     if (unvollstaendigeBewerbungen.length > 0) {
       window.alert(
-        "Bitte fülle bei allen Bewerbungen das Motivationsschreiben aus."
+        "Bitte fülle das Motivationsschreiben aus."
       );
       return;
     }
-
-    localStorage.setItem(
-      "bewerbungen",
-      JSON.stringify(bewerbungen)
-    );
-
     window.alert(
       "Die Bewerbungen wurden gespeichert."
     );
