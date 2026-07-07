@@ -1,0 +1,23 @@
+.button {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #444444;
+  font-size: 34px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.button:hover {
+  transform: scale(1.1);
+}
+
+.button:focus-visible {
+  outline: 2px solid #00a9ce;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.aktiv {
+  color: #ffd600;
+}

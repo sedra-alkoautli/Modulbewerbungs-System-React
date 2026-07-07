@@ -1,0 +1,140 @@
+.karte {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #d9e0e5;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-sizing: border-box;
+  text-align: left;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+.karte:hover {
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.09);
+}
+.kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.modulName {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+}
+.professor {
+  margin: 3px 0 0;
+  color: #555555;
+  font-size: 14px;
+}
+.prioritaet {
+  white-space: nowrap;
+  font-size: 15px;
+}
+.feld {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 16px;
+  font-size: 15px;
+}
+.feld textarea {
+  width: 100%;
+  min-height: 105px;
+  padding: 12px;
+  padding-bottom: 28px;
+  border: 1px solid #d4dce2;
+  border-radius: 10px;
+  background-color: #ffffff;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+.feld input {
+  width: 100%;
+  padding: 10px 65px 10px 12px;
+  border: 1px solid #d4dce2;
+  border-radius: 10px;
+  background-color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+.feld textarea:focus,
+.feld input:focus {
+  border-color: #00a9ce;
+  outline: 2px solid rgba(0, 169, 206, 0.18);
+}
+.pflicht {
+  color: red;
+}
+.zaehler {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  color: #555555;
+  font-size: 12px;
+}
+.buttonBereich {
+  display: flex;
+  justify-content: flex-end;
+}
+.zurueckziehenButton {
+  padding: 8px 18px;
+  border: 1px solid #c9d1d8;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #333333;
+  font-size: 14px;
+  cursor: pointer;
+}
+.zurueckziehenButton:hover {
+  background-color: #f3f7f9;
+  border-color: #aebbc4;
+}
+.prioritaetsBereich {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+} 
+.prioritaet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: #e8f4ff;
+  color: #007c99;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pfeile button {
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 6px;
+  background-color: #f4f7f9;
+  color: #333;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+.pfeile button:hover:not(:disabled) {
+  background-color: #e8f4ff;
+  color: #007c99;
+  transform: scale(1.05);
+}
+.pfeile button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}

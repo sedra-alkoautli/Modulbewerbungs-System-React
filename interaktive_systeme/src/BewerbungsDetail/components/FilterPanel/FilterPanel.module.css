@@ -1,0 +1,61 @@
+.panel {
+  width: 280px;
+  padding: 16px;
+  border: 1px solid #aeb6bf;
+  background-color: #ffffff;
+  box-sizing: border-box;
+  text-align: left;
+}
+.ueberschrift {
+  margin: 0 0 20px;
+  font-size: 22px;
+}
+.feld {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.feld span {
+  font-size: 16px;
+}
+.feld select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #c5cbd1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  font-size: 15px;
+}
+.checkboxBereich {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+.checkboxBereich input {
+  width: 18px;
+  height: 18px;
+}
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.anwendenButton,
+.zuruecksetzenButton {
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.anwendenButton {
+  border: none;
+  background-color: #00a9ce;
+  color: white;
+}
+.zuruecksetzenButton {
+  border: 1px solid #aeb6bf;
+  background-color: white;
+  color: #333333;
+}

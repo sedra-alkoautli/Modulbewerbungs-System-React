@@ -1,0 +1,103 @@
+.browser {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.bereich {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.ueberschrift {
+  margin: 0 0 14px;
+  text-align: left;
+  font-size: 22px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.leerText,
+.keineSuchtreffer {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid #aeb6bf;
+  border-radius: 12px;
+  margin: -6px 0 16px;
+  background-color: #ffffff;
+  color: #666;
+  font-size: 14px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.werkzeugLeiste {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-bottom: 18px;
+}
+.werkzeugLeiste > :first-child {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 100%;
+}
+.filterBereich {
+  flex: 0 0 auto;
+  min-width: 0;
+  position: relative;
+}
+.filterButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid #aeb6bf;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #555;
+  font-size: 15px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.filterButton:hover {
+  background-color: #f3f7f9;
+}
+.filterButtonAktiv {
+  background-color: #e8f7fb;
+  border-color: #00a9ce;
+}
+.filterIcon {
+  width: 18px;
+  height: 18px;
+}
+.filterPanelPosition {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 20;
+}
+@media (max-width: 700px) {
+  .werkzeugLeiste {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .filterBereich {
+    width: 100%;
+  }
+  .filterButton {
+    width: 100%;
+  }
+  .filterPanelPosition {
+    left: 0;
+    right: auto;
+  }
+}

@@ -1,0 +1,16 @@
+.favorite-btn {
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  color: #bfbfbf;      /* grau */
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.favorite-btn:hover {
+  color: #ff6b81;
+}
+
+.favorite-btn.active {
+  color: #e63946
+}
