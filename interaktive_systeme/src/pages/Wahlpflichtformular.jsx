@@ -22,7 +22,7 @@ function WahlpflichtFormular({
         }));
     };
 
-    console.log("Formular", projekt);
+    //console.log("Formular", projekt);
 
     return (
         <>
