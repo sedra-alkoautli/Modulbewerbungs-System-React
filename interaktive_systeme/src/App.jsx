@@ -9,6 +9,7 @@ import Overview from './pages_studieren/Overview/Overview';
 import { AngeboteProvider } from './pages_studieren/contexts/angeboteContexts';
 import BewerbungsDetail from "./BewerbungsDetail/BewerbungsDetail";
 
+import "./App.css";
 
 function App() {
   return (
