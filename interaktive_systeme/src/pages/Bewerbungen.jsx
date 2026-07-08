@@ -8,6 +8,9 @@ function Bewerbungen({ bewerbungen: eigeneBewerbungen, onAnnehmen, onAnnahmeZuru
     const { id } = useParams();
     const navigate = useNavigate();
 
+    const bewerbungsphase =
+    localStorage.getItem("bewerbungsphase") || "vor";
+
     // Modul laden
     const modules = JSON.parse(localStorage.getItem("modules") || "[]");
     const modul = modules.find(m => m.id === id);
@@ -157,7 +160,7 @@ function Bewerbungen({ bewerbungen: eigeneBewerbungen, onAnnehmen, onAnnahmeZuru
                             </p>
                         )}
 
-                        {!bewerbung.automatischZusagen &&(
+                        {!bewerbung.automatischZusagen && bewerbungsphase !== "nach" &&(
                         <div className="bewerbung-buttons">
                             <button
                                 className="btn btn-primary"

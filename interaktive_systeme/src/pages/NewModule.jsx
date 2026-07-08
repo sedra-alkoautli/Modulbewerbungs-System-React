@@ -24,12 +24,12 @@ function NewModule() {
     mmiWp: false,
     mmiMaster: false,
 
-    bmiItp12018: false,
-    bmiItp22018: false,
-    bmiMed2018: false,
-    bmiVertac2018: false,
-    bmiVertbd2018: false,
-    bmiIndver2018: false,
+    bmiItp12018: false,     // Informatikprojekt 1
+    bmiItp22018: false,     // Informatikprojekt 2
+    bmiMed2018: false,      // Medienprojekt A/B
+    bmiVertac2018: false,   // Vertiefung A/C
+    bmiVertbd2018: false,   // Vertiefung B/D
+    bmiIndver2018: false,   //Individuelle Vertiefung
 
     bmiItp12025: false,
     bmiItp22025: false,
@@ -524,7 +524,6 @@ function NewModule() {
               bmiWpmIab: ids.includes(69),      //69 == WPM Informatik A/B == bmiWpmIab
               bmiWpmMab: ids.includes(71),       //71 == WPM Medien A/B == bmiWpmMab
               
-
               bmiItp12018: selectedModule.module.nameGerman === "Informatikprojekt 1",  
               bmiItp22018: selectedModule.module.nameGerman === "Informatikprojekt 2",
               bmiItp12025: selectedModule.module.nameGerman === "Informatikprojekt 1",

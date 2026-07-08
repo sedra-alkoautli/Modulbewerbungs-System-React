@@ -8,6 +8,8 @@ function ErstellteModule() {
     const [modules, setModules] = useState([]);
     const navigate = useNavigate();
 
+    const bewerbungsphase = localStorage.getItem("bewerbungsphase");
+
 
     useEffect(() => {
         const saved =
@@ -70,13 +72,14 @@ function ErstellteModule() {
 
                             <div className="module-actions">
 
-
-                                <button
-                                    className="btn btn-secondary"
-                                    onClick={() => navigate(`/bewerbungen/${module.id}`)}
-                                >
-                                    Bewerbungen
-                                </button>
+                                {(bewerbungsphase === "laufend" || bewerbungsphase === "nach") && (
+                                    <button
+                                        className="btn btn-secondary"
+                                        onClick={() => navigate(`/bewerbungen/${module.id}`)}
+                                    >
+                                        Bewerbungen
+                                    </button>
+                                )}
 
                                 <button
                                     className="btn btn-primary"
