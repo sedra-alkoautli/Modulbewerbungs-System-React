@@ -77,6 +77,11 @@
     background:#c62828;
 }
 
+.agb-hinweis{
+    color:#c62828;
+    font-weight:bold;
+}
+
 .bewerbung-buttons{
     display:flex;
     gap:12px;

@@ -1,6 +1,7 @@
 import Bewerbungsmatrix from "./Bewerbungsmatrix";
 import ModulBrowser from "../../BewerbungsDetail/components/ModulBrowser/ModulBrowser";
 import { mockModules } from "../../BewerbungsDetail/data/mockModules.js";
+import { convertCreatedModulesToBrowserModules } from "../../utils/convertCreatedModuleToBrowserModule";
 import useFavoriten from "../../BewerbungsDetail/hooks/useFavoriten";
 import "./Bewerbungsdashboard.css";
 
@@ -18,6 +19,15 @@ function Bewerbungsdashboard({
     "software-architektur",
   ]);
 
+  const erstellteModule = JSON.parse(
+    localStorage.getItem("modules") || "[]"
+  );
+
+  const alleModule = [
+    ...mockModules,
+    ...convertCreatedModulesToBrowserModules(erstellteModule),
+  ];
+
   function bewerbungStarten(modul) {
     const bereitsBeworben = bewerbungen.some(
       (bewerbung) => bewerbung.modulId === modul.id
@@ -30,13 +40,21 @@ function Bewerbungsdashboard({
       return;
     }
 
-    const zielBereich = modul.bereich?.find((bereichId) =>
+    const passenderBereich = modul.bereich?.find((bereichId) =>
       vertiefungen.some(
         (vertiefung) =>
           vertiefung.id === bereichId &&
           vertiefung.status === "offen"
       )
     );
+
+    // Fällt kein definierter Bereich mit einem offenen Bereich
+    // zusammen (z.B. bei über /newModule erstellten Modulen ohne
+    // passende Zuordnung), auf den ersten offenen Bereich ausweichen,
+    // damit sich trotzdem beworben werden kann.
+    const zielBereich =
+      passenderBereich ??
+      vertiefungen.find((vertiefung) => vertiefung.status === "offen")?.id;
 
     if (!zielBereich) {
       window.alert(
@@ -64,6 +82,7 @@ function Bewerbungsdashboard({
       prioritaet: naechstePrioritaet,
       motivationsschreiben: "",
       gruppenwunsch: "",
+      agbAkzeptiert: false,
       status: "entwurf",
     };
 
@@ -73,6 +92,7 @@ function Bewerbungsdashboard({
   return (
     <div className="bewerbungsdashboard">
       <Bewerbungsmatrix
+        module={alleModule}
         bewerbungen={bewerbungen}
         onPrioritaetAendern={onPrioritaetAendern}
         vertiefungen={vertiefungen}
@@ -90,7 +110,7 @@ function Bewerbungsdashboard({
         <h1>Alle Module</h1>
 
         <ModulBrowser
-          module={mockModules}
+          module={alleModule}
           favoritenIds={favoritenIds}
           bewerbungen={bewerbungen}
           vertiefungen={vertiefungen}

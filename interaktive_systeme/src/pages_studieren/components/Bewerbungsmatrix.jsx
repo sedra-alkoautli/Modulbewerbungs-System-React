@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { mockModules } from "../../BewerbungsDetail/data/mockModules.js";
 import "./Bewerbungsmatrix.css";
 
 const SPALTEN_MINDESTBREITE = 240;
@@ -9,20 +8,28 @@ const SPALTEN_ABSTAND = 16;
 
 function BewerbungsKarte({
   bewerbung,
+  module,
   istErste,
   istLetzte,
   onPrioritaetAendern,
 }) {
   const navigate = useNavigate();
 
-  const modul = mockModules.find(
+  const modul = module.find(
     (m) => m.id === bewerbung.modulId
   );
 
   if (!modul) return null;
 
+  const erfordertMotivationsschreiben =
+    modul.benoetigtMotivationsschreiben ?? true;
+
   const motivationsschreibenFehlt =
+    erfordertMotivationsschreiben &&
     bewerbung.motivationsschreiben.trim() === "";
+
+  const agbFehlt =
+    Boolean(modul.agbAktiv) && !bewerbung.agbAkzeptiert;
 
   function zuMotivationsschreibenSpringen() {
     navigate("/BewerbungsDetail", {
@@ -36,7 +43,7 @@ function BewerbungsKarte({
   return (
     <div
       className={
-        motivationsschreibenFehlt
+        motivationsschreibenFehlt || agbFehlt
           ? "bewerbungs-karte fehler"
           : "bewerbungs-karte"
       }
@@ -78,6 +85,16 @@ function BewerbungsKarte({
           onClick={zuMotivationsschreibenSpringen}
         >
           Motivationsschreiben fehlt!
+        </button>
+      )}
+
+      {agbFehlt && (
+        <button
+          type="button"
+          className="motivationsschreiben-fehlt-link"
+          onClick={zuMotivationsschreibenSpringen}
+        >
+          Zustimmung zu den Bedingungen fehlt!
         </button>
       )}
     </div>
@@ -186,6 +203,7 @@ function SeitenListe({
 }
 
 function Bewerbungsmatrix({
+  module,
   bewerbungen,
   onPrioritaetAendern,
   vertiefungen,
@@ -351,6 +369,7 @@ function Bewerbungsmatrix({
                           {bewerbung && (
                             <BewerbungsKarte
                               bewerbung={bewerbung}
+                              module={module}
                               istErste={index === 0}
                               istLetzte={
                                 index ===

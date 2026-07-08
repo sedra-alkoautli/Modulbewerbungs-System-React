@@ -78,6 +78,33 @@
 .pflicht {
   color: red;
 }
+.agbText {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #d4dce2;
+  border-radius: 10px;
+  background-color: #f7f9fa;
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+.agbCheckboxZeile {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  text-align: left;
+}
+.agbCheckboxZeile input {
+  width: auto;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+}
+.agbCheckboxFehlt {
+  color: #d0364f;
+}
 .zaehler {
   position: absolute;
   right: 10px;

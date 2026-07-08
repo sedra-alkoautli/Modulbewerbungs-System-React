@@ -4,6 +4,7 @@ import BewerbungsListe from "./components/BewerbungsListe/BewerbungsListe";
 import SpeichernButton from "./components/SpeichernButton/SpeichernButton";
 import TabNavigation from "./components/TabNavigation/TabNavigation";
 import { mockModules } from "./data/mockModules";
+import { convertCreatedModulesToBrowserModules } from "../utils/convertCreatedModuleToBrowserModule";
 import useFavoriten from "./hooks/useFavoriten";
 import styles from "./BewerbungsDetail.module.css";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -14,6 +15,7 @@ function BewerbungsDetail({
   onAktualisieren,
   onLoeschen,
   onVerschieben,
+  onPrioritaetAendern,
   vertiefungen,
 }) {
 
@@ -23,6 +25,15 @@ function BewerbungsDetail({
   const { favoritenIds, favoritWechseln } = useFavoriten([
     "software-architektur",
   ]);
+
+  const erstellteModule = JSON.parse(
+    localStorage.getItem("modules") || "[]"
+  );
+
+  const alleModule = [
+    ...mockModules,
+    ...convertCreatedModulesToBrowserModules(erstellteModule),
+  ];
 
   const tabs = vertiefungen
     .filter((vertiefung) => vertiefung.status === "offen")
@@ -93,6 +104,7 @@ function BewerbungsDetail({
     prioritaet: naechstePrioritaet,
     motivationsschreiben: "",
     gruppenwunsch: "",
+    agbAkzeptiert: false,
     status: "entwurf",
   };
 
@@ -124,96 +136,27 @@ function BewerbungsDetail({
  onLoeschen(bewerbungId);
 }
 
-    function bewerbungsPrioritaetAendern(
-      bewerbungId,
-      richtung
-    ) {
-  setBewerbungen((vorherigeBewerbungen) => {
-    const aktuelleBewerbung =
-      vorherigeBewerbungen.find(
-        (bewerbung) => bewerbung.id === bewerbungId
-      );
-
-    if (!aktuelleBewerbung) {
-      return vorherigeBewerbungen;
-    }
-
-    const aktuellerBereich = aktuelleBewerbung.vertiefung;
-
-    // Nur Bewerbungen aus demselben Tab
-    const bewerbungenImBereich =
-      vorherigeBewerbungen
-        .filter(
-          (bewerbung) =>
-            bewerbung.vertiefung === aktuellerBereich
-        )
-        .sort(
-          (bewerbungA, bewerbungB) =>
-            bewerbungA.prioritaet -
-            bewerbungB.prioritaet
-        );
-
-    const aktuellerIndex =
-      bewerbungenImBereich.findIndex(
-        (bewerbung) => bewerbung.id === bewerbungId
-      );
-
-    const zielIndex =
-      richtung === "hoch"
-        ? aktuellerIndex - 1
-        : aktuellerIndex + 1;
-
-    if (
-      aktuellerIndex === -1 ||
-      zielIndex < 0 ||
-      zielIndex >= bewerbungenImBereich.length
-    ) {
-      return vorherigeBewerbungen;
-    }
-
-    // Plätze tauschen
-    [
-      bewerbungenImBereich[aktuellerIndex],
-      bewerbungenImBereich[zielIndex],
-    ] = [
-      bewerbungenImBereich[zielIndex],
-      bewerbungenImBereich[aktuellerIndex],
-    ];
-
-    // Innerhalb dieses Tabs wieder 1, 2, 3 ... vergeben
-    const neuePrioritaeten = new Map();
-
-    bewerbungenImBereich.forEach(
-      (bewerbung, index) => {
-        neuePrioritaeten.set(
-          bewerbung.id,
-          index + 1
-        );
-      }
+  function bewerbungIstUnvollstaendig(bewerbung) {
+    const modul = alleModule.find(
+      (einModul) => einModul.id === bewerbung.modulId
     );
 
-    return vorherigeBewerbungen.map(
-      (bewerbung) => {
-        if (!neuePrioritaeten.has(bewerbung.id)) {
-          return bewerbung;
-        }
+    const erfordertMotivationsschreiben =
+      modul?.benoetigtMotivationsschreiben ?? true;
 
-        return {
-          ...bewerbung,
-          prioritaet:
-            neuePrioritaeten.get(bewerbung.id),
-        };
-      }
-    );
-  });
-}
+    const motivationsschreibenFehlt =
+      erfordertMotivationsschreiben &&
+      bewerbung.motivationsschreiben.trim() === "";
+
+    const agbFehlt =
+      Boolean(modul?.agbAktiv) && !bewerbung.agbAkzeptiert;
+
+    return motivationsschreibenFehlt || agbFehlt;
+  }
 
   function bewerbungenSpeichern() {
     const unvollstaendigeBewerbungen =
-      sichtbareBewerbungen.filter(
-        (bewerbung) =>
-          bewerbung.motivationsschreiben.trim() === ""
-      );
+      sichtbareBewerbungen.filter(bewerbungIstUnvollstaendig);
 
     setMotivationswarnungAnzeigen(
       unvollstaendigeBewerbungen.length > 0
@@ -225,7 +168,7 @@ function BewerbungsDetail({
   }
    
 
-  const sichtbareModule = mockModules.filter(
+  const sichtbareModule = alleModule.filter(
    (modul) => modul.bereich?.includes(aktiverBereich)
   );
 
@@ -245,10 +188,7 @@ const sichtbareBewerbungen = bewerbungen.filter(
   }
 
   const unvollstaendigeSichtbareBewerbungen =
-    sichtbareBewerbungen.filter(
-      (bewerbung) =>
-        bewerbung.motivationsschreiben.trim() === ""
-    );
+    sichtbareBewerbungen.filter(bewerbungIstUnvollstaendig);
 
   const aktuellerBereichName =
     tabs.find((tab) => tab.id === aktiverBereich)?.label ||
@@ -278,11 +218,11 @@ const sichtbareBewerbungen = bewerbungen.filter(
   <>
           <BewerbungsListe
             bewerbungen={sichtbareBewerbungen}
-            module={mockModules}
+            module={alleModule}
             onFeldAendern={bewerbungsFeldAendern}
             onZurueckziehen={bewerbungZurueckziehen}
             onPrioritaetAendern={
-              bewerbungsPrioritaetAendern
+              onPrioritaetAendern
             }
           />
 
@@ -295,8 +235,9 @@ const sichtbareBewerbungen = bewerbungen.filter(
               unvollstaendigeSichtbareBewerbungen.length >
                 0 && (
                 <p className={styles.motivationswarnung}>
-                  Achtung, ein oder mehrere
-                  Motivationsschreiben fehlen noch.
+                  Achtung, bei ein oder mehreren Bewerbungen
+                  fehlt noch das Motivationsschreiben oder die
+                  Zustimmung zu den Bedingungen.
                 </p>
               )}
           </div>

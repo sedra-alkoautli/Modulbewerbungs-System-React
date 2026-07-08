@@ -289,7 +289,10 @@ function App() {
           <Route path="/newModule" element={<NewModule />} />
           <Route path="/newModule/:id" element={<NewModule />} />
           <Route path="/erstellteModule" element={<ErstellteModule />} />
-          <Route path="/bewerbungen/:id" element={<Bewerbungen />} />
+          <Route
+            path="/bewerbungen/:id"
+            element={<Bewerbungen bewerbungen={bewerbungen} />}
+          />
           <Route path="/BewerbungsDetail"
           element={
           <BewerbungsDetail
@@ -298,6 +301,7 @@ function App() {
             onAktualisieren={bewerbungAktualisieren}
             onLoeschen={bewerbungLoeschen}
             onVerschieben={bewerbungVerschieben}
+            onPrioritaetAendern={bewerbungPrioritaetAendern}
             vertiefungen={vertiefungen}
           />
           }

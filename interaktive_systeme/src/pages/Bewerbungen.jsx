@@ -3,7 +3,7 @@ import { useState } from "react";
 import dummyBewerbungen from "./dummyBewerbungen";
 import "./Bewerbungen.css";
 
-function Bewerbungen() {
+function Bewerbungen({ bewerbungen: eigeneBewerbungen }) {
 
     const { id } = useParams();
     const navigate = useNavigate();
@@ -11,6 +11,25 @@ function Bewerbungen() {
     // Modul laden
     const modules = JSON.parse(localStorage.getItem("modules") || "[]");
     const modul = modules.find(m => m.id === id);
+
+    // Eigene Bewerbung(en) für dieses Modul in die gleiche
+    // Darstellungsform wie dummyBewerbungen bringen.
+    const eigeneBewerbungenFuerModul = (eigeneBewerbungen ?? [])
+        .filter(b => b.modulId === id)
+        .map(b => ({
+            id: b.id,
+            name: "Fridolin Quack",
+            matrikel: "123456",
+            motivation: b.motivationsschreiben,
+            gruppe: b.gruppenwunsch || "Kein Gruppenwunsch",
+            agbAkzeptiert: b.agbAkzeptiert,
+            angenommen: false
+        }));
+
+    const [bewerbungen, setBewerbungen] = useState([
+        ...dummyBewerbungen,
+        ...eigeneBewerbungenFuerModul
+    ]);
 
     if (!modul) {
         return (
@@ -28,8 +47,6 @@ function Bewerbungen() {
     }
 
     const { beschreibung, organisation, bewerbung } = modul;
-
-    const [bewerbungen, setBewerbungen] = useState(dummyBewerbungen);
 
     const keineBeschraenkung =
         organisation.keineBeschraenkung ||
@@ -81,6 +98,12 @@ function Bewerbungen() {
                         <p>
                             <strong>Matrikelnummer:</strong> {b.matrikel}
                         </p>
+
+                        {bewerbung.agbAktiv && b.agbAkzeptiert === false && (
+                            <p className="agb-hinweis">
+                                Hat Bedingung nicht zugestimmt
+                            </p>
+                        )}
 
                         {!bewerbung.automatischZusagen && bewerbung.motivationsschreiben && (
                             <p>

@@ -9,8 +9,18 @@ function BewerbungsKarte({
   istErsteBewerbung,
   istLetzteBewerbung,
 }) {
+  const erfordertMotivationsschreiben =
+    modul.benoetigtMotivationsschreiben ?? true;
+
+  const erfordertGruppenwunsch =
+    modul.benoetigtGruppenwunsch ?? true;
+
   const motivationsschreibenFehlt =
+    erfordertMotivationsschreiben &&
     bewerbung.motivationsschreiben.trim() === "";
+
+  const agbFehlt =
+    modul.agbAktiv && !bewerbung.agbAkzeptiert;
 
   return (
     <article className={styles.karte}>
@@ -53,57 +63,93 @@ function BewerbungsKarte({
 </div>
       </div>
 
-      <label className={styles.feld}>
-        <span>
-          Motivationsschreiben
-          <strong className={styles.pflicht}> *</strong>
-        </span>
+      {erfordertMotivationsschreiben && (
+        <label className={styles.feld}>
+          <span>
+            Motivationsschreiben
+            <strong className={styles.pflicht}> *</strong>
+          </span>
 
-        <textarea
-          id={`motivationsschreiben-${bewerbung.id}`}
-          className={
-            motivationsschreibenFehlt
-              ? styles.textareaFehlt
-              : undefined
-          }
-          value={bewerbung.motivationsschreiben}
-          maxLength={1000}
-          placeholder="Schreiben Sie hier, warum Sie sich für dieses Modul interessieren"
-          onChange={(event) =>
-            onFeldAendern(
-              bewerbung.id,
-              "motivationsschreiben",
-              event.target.value
-            )
-          }
-        />
+          <textarea
+            id={`motivationsschreiben-${bewerbung.id}`}
+            className={
+              motivationsschreibenFehlt
+                ? styles.textareaFehlt
+                : undefined
+            }
+            value={bewerbung.motivationsschreiben}
+            maxLength={1000}
+            placeholder="Schreiben Sie hier, warum Sie sich für dieses Modul interessieren"
+            onChange={(event) =>
+              onFeldAendern(
+                bewerbung.id,
+                "motivationsschreiben",
+                event.target.value
+              )
+            }
+          />
 
-        <small className={styles.zaehler}>
-          {bewerbung.motivationsschreiben.length}/1000
-        </small>
-      </label>
+          <small className={styles.zaehler}>
+            {bewerbung.motivationsschreiben.length}/1000
+          </small>
+        </label>
+      )}
 
-      <label className={styles.feld}>
-        <span>Gruppenwunsch</span>
+      {erfordertGruppenwunsch && (
+        <label className={styles.feld}>
+          <span>Gruppenwunsch</span>
 
-        <input
-          type="text"
-          value={bewerbung.gruppenwunsch}
-          maxLength={255}
-          placeholder="Optionalen Gruppenwunsch eingeben"
-          onChange={(event) =>
-            onFeldAendern(
-              bewerbung.id,
-              "gruppenwunsch",
-              event.target.value
-            )
-          }
-        />
+          <input
+            type="text"
+            value={bewerbung.gruppenwunsch}
+            maxLength={255}
+            placeholder="Optionalen Gruppenwunsch eingeben"
+            onChange={(event) =>
+              onFeldAendern(
+                bewerbung.id,
+                "gruppenwunsch",
+                event.target.value
+              )
+            }
+          />
 
-        <small className={styles.zaehler}>
-          {bewerbung.gruppenwunsch.length}/255
-        </small>
-      </label>
+          <small className={styles.zaehler}>
+            {bewerbung.gruppenwunsch.length}/255
+          </small>
+        </label>
+      )}
+
+      {modul.agbAktiv && (
+        <label className={styles.feld}>
+          <span>
+            Bedingungen
+            <strong className={styles.pflicht}> *</strong>
+          </span>
+
+          <p className={styles.agbText}>{modul.agbText}</p>
+
+          <label
+            className={
+              agbFehlt
+                ? `${styles.agbCheckboxZeile} ${styles.agbCheckboxFehlt}`
+                : styles.agbCheckboxZeile
+            }
+          >
+            <input
+              type="checkbox"
+              checked={bewerbung.agbAkzeptiert}
+              onChange={(event) =>
+                onFeldAendern(
+                  bewerbung.id,
+                  "agbAkzeptiert",
+                  event.target.checked
+                )
+              }
+            />
+            Ich stimme diesen Bedingungen zu
+          </label>
+        </label>
+      )}
 
       <div className={styles.buttonBereich}>
         <button

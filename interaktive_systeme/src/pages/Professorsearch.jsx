@@ -22,7 +22,16 @@ function ProfessorSearch({
 
             <input
                 value={prueferQuery}
-                onChange={(e)=>setPrueferQuery(e.target.value)}
+                onChange={(e) => {
+                    const value = e.target.value;
+
+                    setPrueferQuery(value);
+
+                    setBeschreibung(prev => ({
+                        ...prev,
+                        pruefer: value
+                    }));
+                }}
                 onFocus={() => {
                         setShowSuggestions(true);
                 }}
