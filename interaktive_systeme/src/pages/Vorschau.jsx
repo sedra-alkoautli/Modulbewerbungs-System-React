@@ -1,4 +1,5 @@
 import "./Vorschau.css";
+import { useState } from "react";
 
 function Vorschau({
     angebotTyp,
@@ -9,6 +10,8 @@ function Vorschau({
     bewerbung,
     onClose
 }) {
+
+    const [showDetails, setShowDetails] = useState(false);
 
     const jetzt = new Date();
     const monat = jetzt.getMonth() + 1;
@@ -80,7 +83,12 @@ function Vorschau({
 
                         <h1>{beschreibung.titel}</h1>
 
-                        <p>{beschreibung.pruefer}</p>
+                        <p>
+                            {beschreibung.pruefer}
+                            {beschreibung.betreuer
+                                ? `, ${beschreibung.betreuer}`
+                                : ""}
+                        </p>
 
                         <p>{beschreibung.kurzbeschreibung}</p>
 
@@ -105,69 +113,77 @@ function Vorschau({
                 </div>
 
                 <hr />
-
-                <div className="preview-content">
-
-                    <div className="preview-left">
-
-                        <p>
-                            <strong>Plätze</strong><br />
-                            {(organisation.keineBeschraenkung ||
-                            (organisation.min === 0 && organisation.max === 0))
-                                ? "Keine Beschränkung"
-                                : organisation.min === organisation.max
-                                    ? `Für bis zu ${organisation.min} Teilnehmende`
-                                    : `Für ${organisation.min} - ${organisation.max} Teilnehmende`}
-                        </p>
-
-                        <p>
-                            <strong>Erstes Treffen</strong><br />
-                            {organisation.erstesTreffen || "-"}
-                        </p>
-
-                        <p>
-                            <strong>Semester</strong><br />
-                            {getSemesterText(semester) || "-"}
-                        </p>
-
-                        <p>
-                            <strong>Zeugnistitel</strong><br />
-                            {beschreibung.zeugnistitel}
-                        </p>
-
-                    </div>
-
-                    <div className="preview-right">
-
-                        <p>{beschreibung.langbeschreibung}</p>
-
-                        <br />
-
-                        {beschreibung.pruefArt && (
-                            <p>
-                                <strong>Prüfungsform:</strong>{" "}
-                                {beschreibung.pruefArt}
-                            </p>
-                        )}
-
-                        {beschreibung.pruefVorraussetzung && (
-                            <p>
-                                <strong>Prüfungsvoraussetzung:</strong>{" "}
-                                {beschreibung.pruefVorraussetzung}
-                            </p>
-                        )}
-
-                        {beschreibung.masterAnforderung && (
-                            <p>
-                                <strong>Master Zusatzleistung:</strong>{" "}
-                                {beschreibung.masterAnforderung}
-                            </p>
-                        )}
-
-                    </div>
-
+                <div className="preview-toggle">
+                    <button
+                        className="preview-toggle-button"
+                        onClick={() => setShowDetails(!showDetails)}
+                    >
+                        {showDetails ? "Weniger anzeigen ▲" : "Mehr anzeigen ▼"}
+                    </button>
                 </div>
+                {showDetails && (
+                    <div className="preview-content">
 
+                        <div className="preview-left">
+
+                            <p>
+                                <strong>Plätze</strong><br />
+                                {(organisation.keineBeschraenkung ||
+                                (organisation.min === 0 && organisation.max === 0))
+                                    ? "Keine Beschränkung"
+                                    : organisation.min === organisation.max
+                                        ? `Für bis zu ${organisation.min} Teilnehmende`
+                                        : `Für ${organisation.min} - ${organisation.max} Teilnehmende`}
+                            </p>
+
+                            <p>
+                                <strong>Erstes Treffen</strong><br />
+                                {organisation.erstesTreffen || "-"}
+                            </p>
+
+                            <p>
+                                <strong>Semester</strong><br />
+                                {getSemesterText(semester) || "-"}
+                            </p>
+
+                            <p>
+                                <strong>Zeugnistitel</strong><br />
+                                {beschreibung.zeugnistitel}
+                            </p>
+
+                        </div>
+
+                        <div className="preview-right">
+
+                            <p>{beschreibung.langbeschreibung}</p>
+
+                            <br />
+
+                            {beschreibung.pruefArt && (
+                                <p>
+                                    <strong>Prüfungsform:</strong>{" "}
+                                    {beschreibung.pruefArt}
+                                </p>
+                            )}
+
+                            {beschreibung.pruefVorraussetzung && (
+                                <p>
+                                    <strong>Prüfungsvoraussetzung:</strong>{" "}
+                                    {beschreibung.pruefVorraussetzung}
+                                </p>
+                            )}
+
+                            {beschreibung.masterAnforderung && (
+                                <p>
+                                    <strong>Master Zusatzleistung:</strong>{" "}
+                                    {beschreibung.masterAnforderung}
+                                </p>
+                            )}
+
+                        </div>
+
+                    </div>
+                )}
             </div>
 
         </div>

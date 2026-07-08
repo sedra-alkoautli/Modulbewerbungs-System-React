@@ -164,7 +164,7 @@ const change = (e) => {
                 </div>
 
                 <div>
-                    <label>Prüfungsvorraussetzungen</label>
+                    <label>Prüfungsvoraussetzungen</label>
                     <input
                         name="pruefVorraussetzung"
                         value={beschreibung.pruefVorraussetzung}

@@ -60,3 +60,22 @@
 .preview-left p{
     margin-bottom:25px;
 }
+
+.preview-toggle {
+    display: flex;
+    justify-content: right;
+    margin: 20px 0;
+}
+
+.preview-toggle-button {
+    background: none;
+    border: none;
+    color: #0066cc;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.preview-toggle-button:hover {
+    text-decoration: underline;
+}

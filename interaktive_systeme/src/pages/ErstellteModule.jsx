@@ -60,12 +60,12 @@ function ErstellteModule() {
 
                             <div>
                                 <strong>Termine</strong><br />
-                                {module.organisation.termine || "Termin nicht angegeben"}
+                                {module.organisation.termine || "-"}
                             </div>
 
                             <div>
                                 <strong>Ort</strong><br />
-                                {module.organisation.ort || "Ort nicht angegeben"}
+                                {module.organisation.ort || "-"}
                             </div>
 
                             <div className="module-actions">
