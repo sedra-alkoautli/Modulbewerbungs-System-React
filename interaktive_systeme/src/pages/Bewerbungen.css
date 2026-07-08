@@ -10,10 +10,11 @@
 
 .bewerbungen-header h1{
     margin-bottom:5px;
+    color:#333333;
 }
 
 .bewerbungen-header h2{
-    color:#666;
+    color:#6b7280;
     font-weight:500;
 }
 
@@ -25,16 +26,17 @@
 
 .stat-card{
     flex:1;
-    background:white;
-    border-radius:10px;
+    background:#ffffff;
+    border:1px solid #d9e0e5;
+    border-radius:12px;
     padding:20px;
-    box-shadow:0 2px 8px rgba(0,0,0,.08);
+    box-shadow:0 2px 8px rgba(0,0,0,.06);
     text-align:center;
 }
 
 .stat-card h3{
     margin:0;
-    color:#777;
+    color:#6b7280;
     font-size:15px;
 }
 
@@ -42,19 +44,27 @@
     margin-top:10px;
     font-size:28px;
     font-weight:bold;
+    color:#333333;
 }
 
 .bewerbung-card{
-    background:white;
+    background:#ffffff;
+    border:1px solid #d9e0e5;
     border-radius:12px;
     padding:20px;
     margin-bottom:20px;
-    box-shadow:0 2px 8px rgba(0,0,0,.08);
+    box-shadow:0 2px 8px rgba(0,0,0,.06);
+    transition:box-shadow .2s ease;
+}
+
+.bewerbung-card:hover{
+    box-shadow:0 5px 16px rgba(0,0,0,.09);
 }
 
 .bewerbung-card h3{
     margin-top:0;
     margin-bottom:15px;
+    color:#333333;
 }
 
 .bewerbung-card p{
@@ -64,21 +74,21 @@
 .status{
     display:inline-block;
     padding:6px 12px;
-    border-radius:20px;
-    font-weight:bold;
+    border-radius:999px;
+    font-weight:600;
     color:white;
 }
 
 .status.angenommen{
-    background:#2e7d32;
+    background:#2f9e5c;
 }
 
 .status.abgelehnt{
-    background:#c62828;
+    background:#d0364f;
 }
 
 .agb-hinweis{
-    color:#c62828;
+    color:#b0002a;
     font-weight:bold;
 }
 

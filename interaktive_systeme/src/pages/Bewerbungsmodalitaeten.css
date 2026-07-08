@@ -21,10 +21,17 @@ Beschreibung
     width:100%;
     padding:10px;
 
-    border:1px solid #d6d6d6;
-    border-radius:4px;
+    border:1px solid #d9e0e5;
+    border-radius:8px;
 
     box-sizing:border-box;
+}
+
+.beschreibung-grid input:focus,
+.beschreibung-grid select:focus,
+.beschreibung-grid textarea:focus{
+    outline:none;
+    border-color:#00a9ce;
 }
 
 
@@ -47,8 +54,8 @@ textarea{
     width:180px;
     height:120px;
     object-fit:cover;
-    border:1px solid #ccc;
-    border-radius:6px;
+    border:1px solid #d9e0e5;
+    border-radius:10px;
 }
 
 
@@ -57,8 +64,8 @@ Semester
 */
 .semester-box {
   position: relative;
-  border: 1px solid #33cfff;
-  border-radius: 4px;
+  border: 1px solid #00a9ce;
+  border-radius: 12px;
   padding: 20px;
   margin-bottom: 20px;
   background: white;
@@ -71,7 +78,7 @@ Semester
 
   padding: 0 6px;
   background: white;
-  color: #33cfff;
+  color: #00a9ce;
   font-weight: 500;
 }
 
@@ -102,17 +109,22 @@ Organisation
     width:100%;
     padding:10px;
 
-    border:1px solid #d6d6d6;
-    border-radius:4px;
+    border:1px solid #d9e0e5;
+    border-radius:8px;
 
     box-sizing:border-box;
+}
+
+.organisation-grid input:focus{
+    outline:none;
+    border-color:#00a9ce;
 }
 
 .organisation-grid small{
     display:block;
     margin-top:6px;
 
-    color:#777;
+    color:#6b7280;
     font-size:12px;
 }
 
@@ -169,9 +181,15 @@ Bewerbungmodalitäten
 .bewerbung-box input[type=text]{
     width:100%;
     padding:10px;
-    border:1px solid #d6d6d6;
-    border-radius:4px;
+    border:1px solid #d9e0e5;
+    border-radius:8px;
     box-sizing:border-box;
+}
+
+.bewerbung-box textarea:focus,
+.bewerbung-box input[type=text]:focus{
+    outline:none;
+    border-color:#00a9ce;
 }
 
 

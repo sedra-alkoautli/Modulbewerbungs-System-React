@@ -1,18 +1,35 @@
+.erstellte-module-page{
+    max-width:1100px;
+    margin:0 auto;
+    padding:40px 20px;
+}
+
+.erstellte-module-page h1{
+    margin:0 0 24px;
+    color:#333333;
+}
+
 .module-card{
     display:flex;
     gap:20px;
-    border:1px solid #cfcfcf;
-    border-radius:6px;
-    padding:12px;
+    border:1px solid #d9e0e5;
+    border-radius:12px;
+    padding:16px;
     margin-bottom:15px;
-    background:white;
+    background:#ffffff;
+    box-shadow:0 2px 8px rgba(0,0,0,.06);
+    transition:box-shadow .2s ease;
+}
+
+.module-card:hover{
+    box-shadow:0 5px 16px rgba(0,0,0,.09);
 }
 
 .module-image{
     width:170px;
     height:110px;
     object-fit:cover;
-    border-radius:4px;
+    border-radius:10px;
 }
 
 .module-main{
@@ -22,13 +39,14 @@
 }
 
 .module-prof{
-    color:#666;
+    color:#6b7280;
     margin-bottom:10px;
 }
 
 .module-text{
     flex:1;
     margin-bottom:20px;
+    color:#333333;
 }
 
 .module-bottom{
@@ -46,7 +64,7 @@
     width:180px;
     height:120px;
     object-fit:cover;
-    border:1px solid #ccc;
-    border-radius:4px;
+    border:1px solid #d9e0e5;
+    border-radius:10px;
     margin-top:10px;
 }

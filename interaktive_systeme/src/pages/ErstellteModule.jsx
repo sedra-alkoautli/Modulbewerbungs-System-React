@@ -31,7 +31,7 @@ function ErstellteModule() {
 
     return (
 
-        <>
+        <div className="erstellte-module-page">
 
             <h1>Erstellte Module</h1>
 
@@ -107,7 +107,7 @@ function ErstellteModule() {
                     Zurück zum Menü
                 </button>
           </div>
-        </>
+        </div>
     );
 }
 

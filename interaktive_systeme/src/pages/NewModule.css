@@ -1,12 +1,14 @@
 .module-page {
   display: flex;
   min-height: 100vh;
+  background: #eaf3ff;
 }
 
 .sidebar {
   width: 300px;
   padding: 30px;
-  border-right: 1px solid #ddd;
+  background: #fafcff;
+  border-right: 1px solid #e8edf7;
 }
 
 .step {
@@ -20,26 +22,29 @@
   width: 35px;
   height: 35px;
   border-radius: 50%;
-  background: #e5e7eb;
+  background: #e8edf7;
+  color: #6b7280;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: bold;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .step.active .step-circle {
-  background: #3b82f6;
+  background: #00a9ce;
   color: white;
 }
 
 .step-content h4 {
   margin: 0;
+  color: #333333;
 }
 
 .step-content p {
   margin: 5px 0 0;
   font-size: 0.85rem;
-  color: gray;
+  color: #6b7280;
 }
 
 .form-content {
@@ -68,38 +73,68 @@
 
 .btn {
     padding: 10px 18px;
-    border-radius: 6px;
-    border: 1px solid #cfd8dc;
+    border-radius: 8px;
+    border: 1px solid #d9e0e5;
     cursor: pointer;
     font-size: 14px;
-    transition: background-color 0.2s ease;
+    font-weight: 600;
+    background: #ffffff;
+    color: #333333;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn:hover {
+    background: #e8f4ff;
+    color: #007c99;
+    border-color: #00a9ce;
 }
 
 .btn-secondary {
-    background: #fca964;
-    color: #333;
+    background: #ffffff;
+    border-color: #d9e0e5;
+    color: #333333;
 }
 
 .btn-secondary:hover {
-    background: #f28d33; /* dunkleres Orange */
+    background: #e8f4ff;
+    color: #007c99;
+    border-color: #00a9ce;
 }
 
 .btn-third {
-    background: #00afd7;
+    background: #00a9ce;
+    border-color: #00a9ce;
     color: white;
 }
 
 .btn-third:hover {
-    background: #008fb0; /* dunkleres Türkis */
+    background: #0094b8;
+    border-color: #0094b8;
+    transform: translateY(-1px);
 }
 
 .btn-primary {
-    background: #898c8e;
-    color: #333;
+    background: #00a9ce;
+    border-color: #00a9ce;
+    color: white;
 }
 
 .btn-primary:hover {
-    background: #6f7274; /* dunkleres Grau */
+    background: #0094b8;
+    border-color: #0094b8;
+    transform: translateY(-1px);
+}
+
+.btn-danger {
+    background: #ffffff;
+    border-color: #e3b3bb;
+    color: #b0002a;
+}
+
+.btn-danger:hover {
+    background: #fbe9ec;
+    border-color: #d0364f;
+    color: #7a0018;
 }
 
 .angebot-radio-group {

@@ -4,17 +4,18 @@
     flex-direction:column;
     justify-content:center;
     align-items:center;
-    background:#f5f7fa;
+    background:#eaf3ff;
 }
 
 .start-page h1{
     margin-bottom:10px;
     font-size:2.5rem;
+    color:#333333;
 }
 
 .start-page p{
     margin-bottom:40px;
-    color:#666;
+    color:#6b7280;
 }
 
 .start-buttons{
@@ -28,17 +29,21 @@
     padding:24px;
     font-size:1.3rem;
     font-weight:600;
-    border:none;
-    border-radius:10px;
+    border:1.5px solid #d8e3f5;
+    border-radius:18px;
     cursor:pointer;
-    background:#1976d2;
-    color:white;
-    transition:.2s;
+    background:#ffffff;
+    color:#333333;
+    box-shadow:0 2px 8px rgba(0,0,0,.06);
+    transition:all .2s ease;
 }
 
 .start-button:hover{
-    background:#1565c0;
-    transform:translateY(-2px);
+    background:#e8f4ff;
+    color:#007c99;
+    border-color:#00a9ce;
+    box-shadow:0 12px 28px rgba(70,120,200,.15);
+    transform:translateY(-4px);
 }
 
 .start-button:active{
@@ -50,4 +55,22 @@
     font-size:0.9rem;
     font-weight:400;
     opacity:0.85;
+}
+
+.start-page .btn{
+    padding:10px 18px;
+    border-radius:8px;
+    border:1px solid #d9e0e5;
+    cursor:pointer;
+    font-size:14px;
+    font-weight:600;
+    background:#ffffff;
+    color:#333333;
+    transition:background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+
+.start-page .btn-secondary:hover{
+    background:#e8f4ff;
+    color:#007c99;
+    border-color:#00a9ce;
 }

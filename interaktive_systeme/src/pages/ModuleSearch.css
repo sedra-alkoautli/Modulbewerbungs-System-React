@@ -9,9 +9,14 @@ Search box
 .module-search-box input{
     width:100%;
     padding:10px 14px;
-    border:1px solid #ccc;
-    border-radius:6px;
+    border:1px solid #d9e0e5;
+    border-radius:8px;
     font-size:14px;
+}
+
+.module-search-box input:focus{
+    outline:none;
+    border-color:#00a9ce;
 }
 
 .module-list{
@@ -24,10 +29,10 @@ Search box
     overflow-y:auto;
 
     background:white;
-    border:1px solid #ddd;
+    border:1px solid #d9e0e5;
     border-top:none;
 
-    border-radius:0 0 6px 6px;
+    border-radius:0 0 8px 8px;
 
     box-shadow:0 4px 12px rgba(0,0,0,0.1);
 
@@ -40,11 +45,13 @@ Search box
 
     border:none;
     background:white;
+    color:#333333;
 
     text-align:left;
     cursor:pointer;
 }
 
 .module-list-item:hover{
-    background:#eef8ff;
+    background:#e8f4ff;
+    color:#007c99;
 }
