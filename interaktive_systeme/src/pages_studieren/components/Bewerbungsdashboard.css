@@ -1,0 +1,25 @@
+.bewerbungsdashboard {
+  display: flex;
+  flex-direction: column;
+}
+
+.module-uebersicht {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 18px 24px;
+  background-color: #ffffff;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.module-uebersicht *,
+.module-uebersicht *::before,
+.module-uebersicht *::after {
+  box-sizing: border-box;
+}
+
+.module-uebersicht h1 {
+  margin: 0 0 16px;
+  font-size: 32px;
+}

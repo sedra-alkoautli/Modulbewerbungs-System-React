@@ -1,29 +1,7 @@
 import styles from "./TabNavigation.module.css";
 
-const tabs = [
-  {
-    id: "medienprojektA",
-    label: "Medienprojekt A",
-  },
-  {
-    id: "vertiefungA",
-    label: "Vertiefung A",
-  },
-  {
-    id: "vertiefungB",
-    label: "Vertiefung B",
-  },
-  {
-    id: "indivVertiefung",
-    label: "Individuelle Vertiefung",
-  },
-  {
-    id: "offeneModule",
-    label: "offen gelassene Module",
-  },
-];
-
 function TabNavigation({
+  tabs,
   aktiverBereich,
   onTabWechsel,
 }) {

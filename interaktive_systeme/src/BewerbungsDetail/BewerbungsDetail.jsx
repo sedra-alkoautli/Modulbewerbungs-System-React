@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ModulBrowser from "./components/ModulBrowser/ModulBrowser";
 import BewerbungsListe from "./components/BewerbungsListe/BewerbungsListe";
 import SpeichernButton from "./components/SpeichernButton/SpeichernButton";
@@ -6,33 +6,57 @@ import TabNavigation from "./components/TabNavigation/TabNavigation";
 import { mockModules } from "./data/mockModules";
 import useFavoriten from "./hooks/useFavoriten";
 import styles from "./BewerbungsDetail.module.css";
-import { useNavigate } from "react-router-dom";
-import OffeneModule from "./components/OffeneModule";
+import { useNavigate, useLocation } from "react-router-dom";
 
 function BewerbungsDetail({
   bewerbungen,
   onHinzufuegen,
   onAktualisieren,
-  onLoeschen
+  onLoeschen,
+  onVerschieben,
+  vertiefungen,
 }) {
 
   const navigate = useNavigate();
-  
+  const location = useLocation();
+
   const { favoritenIds, favoritWechseln } = useFavoriten([
     "software-architektur",
   ]);
 
-  const [aktiverBereich, setAktiverBereich] =
-  useState("vertiefungA");
+  const tabs = vertiefungen
+    .filter((vertiefung) => vertiefung.status === "offen")
+    .map((vertiefung) => ({
+      id: vertiefung.id,
+      label: vertiefung.name,
+    }));
 
-  function bereichDerBewerbung(bewerbung) {
-    const modul = mockModules.find(
-      (einModul) =>
-        einModul.id === bewerbung.modulId
+  const [aktiverBereich, setAktiverBereich] = useState(
+    location.state?.bereich || tabs[0]?.id
+  );
+
+  const [motivationswarnungAnzeigen, setMotivationswarnungAnzeigen] =
+    useState(false);
+
+  useEffect(() => {
+    const fokusBewerbungId = location.state?.fokusBewerbungId;
+
+    if (!fokusBewerbungId) {
+      return;
+    }
+
+    const element = document.getElementById(
+      `motivationsschreiben-${fokusBewerbungId}`
     );
 
-    return modul?.bereich;
-  }
+    if (element) {
+      element.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+      element.focus();
+    }
+  }, [location.state]);
 
   function bewerbungStarten(modul) {
   const bereitsBeworben = bewerbungen.some(
@@ -50,8 +74,7 @@ function BewerbungsDetail({
   const bewerbungenImBereich =
     bewerbungen.filter(
       (bewerbung) =>
-        bereichDerBewerbung(bewerbung) ===
-        modul.bereich
+        bewerbung.vertiefung === aktiverBereich
     );
 
   const naechstePrioritaet =
@@ -66,6 +89,7 @@ function BewerbungsDetail({
   const neueBewerbung = {
     id: `bewerbung-${modul.id}-${Date.now()}`,
     modulId: modul.id,
+    vertiefung: aktiverBereich,
     prioritaet: naechstePrioritaet,
     motivationsschreiben: "",
     gruppenwunsch: "",
@@ -114,28 +138,15 @@ function BewerbungsDetail({
       return vorherigeBewerbungen;
     }
 
-    const aktuellesModul = mockModules.find(
-      (modul) =>
-        modul.id === aktuelleBewerbung.modulId
-    );
-
-    if (!aktuellesModul) {
-      return vorherigeBewerbungen;
-    }
-
-    const aktuellerBereich = aktuellesModul.bereich;
+    const aktuellerBereich = aktuelleBewerbung.vertiefung;
 
     // Nur Bewerbungen aus demselben Tab
     const bewerbungenImBereich =
       vorherigeBewerbungen
-        .filter((bewerbung) => {
-          const modul = mockModules.find(
-            (einModul) =>
-              einModul.id === bewerbung.modulId
-          );
-
-          return modul?.bereich === aktuellerBereich;
-        })
+        .filter(
+          (bewerbung) =>
+            bewerbung.vertiefung === aktuellerBereich
+        )
         .sort(
           (bewerbungA, bewerbungB) =>
             bewerbungA.prioritaet -
@@ -199,17 +210,15 @@ function BewerbungsDetail({
 
   function bewerbungenSpeichern() {
     const unvollstaendigeBewerbungen =
-      bewerbungen.filter(
+      sichtbareBewerbungen.filter(
         (bewerbung) =>
           bewerbung.motivationsschreiben.trim() === ""
       );
 
-    if (unvollstaendigeBewerbungen.length > 0) {
-      window.alert(
-        "Bitte fülle das Motivationsschreiben aus."
-      );
-      return;
-    }
+    setMotivationswarnungAnzeigen(
+      unvollstaendigeBewerbungen.length > 0
+    );
+
     window.alert(
       "Die Bewerbungen wurden gespeichert."
     );
@@ -217,38 +226,51 @@ function BewerbungsDetail({
    
 
   const sichtbareModule = mockModules.filter(
-   (modul) => modul.bereich === aktiverBereich
+   (modul) => modul.bereich?.includes(aktiverBereich)
   );
 
 const sichtbareBewerbungen = bewerbungen.filter(
-  (bewerbung) => {
-    const zugehoerigesModul = mockModules.find(
-      (modul) => modul.id === bewerbung.modulId
-    );
-
-    return (
-      zugehoerigesModul?.bereich === aktiverBereich
-    );
-  }
-);  
+  (bewerbung) => bewerbung.vertiefung === aktiverBereich
+);
   
 
-const beworbeneModulIds = bewerbungen.map(
-  (bewerbung) => bewerbung.modulId
-);
+  function tabWechseln(tabId) {
+    if (tabId === aktiverBereich) {
+      navigate("/Overview");
+      return;
+    }
+
+    setMotivationswarnungAnzeigen(false);
+    setAktiverBereich(tabId);
+  }
+
+  const unvollstaendigeSichtbareBewerbungen =
+    sichtbareBewerbungen.filter(
+      (bewerbung) =>
+        bewerbung.motivationsschreiben.trim() === ""
+    );
+
+  const aktuellerBereichName =
+    tabs.find((tab) => tab.id === aktiverBereich)?.label ||
+    "";
 
   return (
     <main className={styles.page}>
+      <button
+        type="button"
+        className={styles.zurueckButton}
+        onClick={() => navigate("/Overview")}
+      >
+        ‹ Zurück zur Übersicht
+      </button>
+
       <h1>Meine Wahlangebote</h1>
 
       <TabNavigation
+        tabs={tabs}
         aktiverBereich={aktiverBereich}
-        onTabWechsel={setAktiverBereich}
+        onTabWechsel={tabWechseln}
       />
-
-      {aktiverBereich === "offeneModule" ? (
-        <OffeneModule />
-      ) : (
 
       <div className={styles.inhalt}>
         <section className={styles.linkeSpalte}>
@@ -268,6 +290,15 @@ const beworbeneModulIds = bewerbungen.map(
             <SpeichernButton
               onSpeichern={bewerbungenSpeichern}
             />
+
+            {motivationswarnungAnzeigen &&
+              unvollstaendigeSichtbareBewerbungen.length >
+                0 && (
+                <p className={styles.motivationswarnung}>
+                  Achtung, ein oder mehrere
+                  Motivationsschreiben fehlen noch.
+                </p>
+              )}
           </div>
         </>
       ) : (
@@ -285,19 +316,17 @@ const beworbeneModulIds = bewerbungen.map(
           <ModulBrowser
             module={sichtbareModule}
             favoritenIds={favoritenIds}
-            beworbeneModulIds={beworbeneModulIds}
+            bewerbungen={bewerbungen}
+            vertiefungen={vertiefungen}
+            aktuellerBereich={aktiverBereich}
             onToggleFavorit={favoritWechseln}
             onBewerben={bewerbungStarten}
+            onVerschieben={onVerschieben}
+            alleModuleUeberschrift={`Alle Module die für ${aktuellerBereichName} möglich sind (inkl. bereits beworbenen)`}
           />
         </section>
       </div>
-      )}
-            <button onClick={() => navigate("/Overview")}>
-                Zurück
-            </button>
-          
     </main>
-    
   );
 }
 

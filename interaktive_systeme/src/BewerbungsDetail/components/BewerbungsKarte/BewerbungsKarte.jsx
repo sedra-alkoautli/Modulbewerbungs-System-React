@@ -9,6 +9,9 @@ function BewerbungsKarte({
   istErsteBewerbung,
   istLetzteBewerbung,
 }) {
+  const motivationsschreibenFehlt =
+    bewerbung.motivationsschreiben.trim() === "";
+
   return (
     <article className={styles.karte}>
       <div className={styles.kopf}>
@@ -57,6 +60,12 @@ function BewerbungsKarte({
         </span>
 
         <textarea
+          id={`motivationsschreiben-${bewerbung.id}`}
+          className={
+            motivationsschreibenFehlt
+              ? styles.textareaFehlt
+              : undefined
+          }
           value={bewerbung.motivationsschreiben}
           maxLength={1000}
           placeholder="Schreiben Sie hier, warum Sie sich für dieses Modul interessieren"

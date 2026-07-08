@@ -1,0 +1,356 @@
+.matrix-page {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 18px 24px;
+  background-color: #ffffff;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.matrix-page *,
+.matrix-page *::before,
+.matrix-page *::after {
+  box-sizing: border-box;
+}
+
+.matrix-page h1 {
+  margin: 0 0 16px;
+  font-size: 32px;
+}
+
+.zurueck-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding: 8px 14px;
+  border: 1px solid #d9e0e5;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #333333;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.zurueck-button:hover {
+  background-color: #e8f4ff;
+  color: #007c99;
+  border-color: #00a9ce;
+}
+
+.matrix-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+  align-items: start;
+}
+
+/* Prio-Spalte */
+
+.prio-spalte-zelle {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  padding-right: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #333333;
+}
+
+.prio-spalte-kopf {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background-color: #ffffff;
+}
+
+/* Bereichs-Spalten */
+
+.matrix-main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.matrix-leer {
+  padding: 24px;
+  border: 1px solid #d9e0e5;
+  border-radius: 12px;
+  color: #555555;
+  font-size: 15px;
+}
+
+.matrix-scroll-bereich {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  min-width: 0;
+}
+
+.matrix-tabelle {
+  display: grid;
+  gap: 16px;
+}
+
+.spalten-koepfe-hintergrund {
+  background-color: #f5f8fa;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px #e1e7eb;
+}
+
+.spalten-kopf-zelle {
+  padding: 3px;
+}
+
+.spalten-kopf-segment {
+  min-width: 0;
+  min-height: 66px;
+  height: 100%;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  box-sizing: border-box;
+}
+
+.matrix-scroll-steuerung {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.matrix-scroll-steuerung button {
+  width: 40px;
+  height: 36px;
+  border: 1px solid #d9e0e5;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #555555;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.matrix-scroll-steuerung button:hover:not(:disabled) {
+  background-color: #e8f4ff;
+  color: #007c99;
+}
+
+.matrix-scroll-steuerung button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.spalten-titel-link {
+  width: 100%;
+  min-width: 0;
+  display: block;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.spalten-titel-link h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: #333333;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+.spalten-titel-link:hover h2,
+.spalten-titel-link:focus-visible h2 {
+  color: #00a9ce;
+}
+
+.spaeter-button {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: #f4f7f9;
+  color: #333333;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.spaeter-button:hover {
+  background-color: #e8f4ff;
+  color: #007c99;
+}
+
+.matrix-zeile {
+  min-height: 68px;
+}
+
+.bewerbungs-karte {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d9e0e5;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.2s ease;
+}
+
+.bewerbungs-karte:hover {
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.09);
+}
+
+.bewerbungs-karte.fehler {
+  background-color: #fbe9ec;
+  border-color: #d0364f;
+}
+
+.karten-titel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #333333;
+}
+
+.karten-pfeile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.karten-pfeile button {
+  width: 22px;
+  height: 16px;
+  border: none;
+  border-radius: 5px;
+  background-color: #f4f7f9;
+  color: #333333;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.karten-pfeile button:hover:not(:disabled) {
+  background-color: #e8f4ff;
+  color: #007c99;
+}
+
+.karten-pfeile button:disabled {
+  visibility: hidden;
+}
+
+.bewerbungs-karte p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #b0002a;
+}
+
+.motivationsschreiben-fehlt-link {
+  display: block;
+  margin: 4px 0 0;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: #b0002a;
+  text-decoration: underline;
+  cursor: pointer;
+  text-align: left;
+}
+
+.motivationsschreiben-fehlt-link:hover {
+  color: #7a0018;
+}
+
+/* Sidebar */
+
+.matrix-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.seiten-liste h2 {
+  font-size: 19px;
+  font-weight: 600;
+  color: #333333;
+  margin: 0 0 8px;
+}
+
+.seiten-karte {
+  border: 1px solid #d9e0e5;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333333;
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.seiten-karte-buttons {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.seiten-karte-buttons button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.seiten-karte-button-primary {
+  background-color: #00a9ce;
+  color: #ffffff;
+  box-shadow: 0 3px 8px rgba(0, 169, 206, 0.3);
+}
+
+.seiten-karte-button-primary:hover {
+  background-color: #0094b8;
+  transform: translateY(-1px);
+}
+
+.seiten-karte-button-secondary {
+  background-color: #f4f7f9;
+  color: #333333;
+}
+
+.seiten-karte-button-secondary:hover {
+  background-color: #e8f4ff;
+  color: #007c99;
+}

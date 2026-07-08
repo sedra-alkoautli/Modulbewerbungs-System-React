@@ -11,8 +11,12 @@ function ModulKarte({
   modul,
   istFavorit,
   istBeworben,
+  beworbenerBereichName,
+  kannVerschobenWerden,
+  istImAktuellenBereich,
   onToggleFavorit,
   onBewerben,
+  onVerschieben,
 }) {
 
   const [showPreview, setShowPreview] = useState(false);
@@ -22,6 +26,15 @@ function ModulKarte({
     <>
     <article className={styles.karte}>
       <div className={styles.kopf}>
+        <img
+          className={styles.bild}
+          src={
+            modul.bild ||
+            "https://placehold.co/80x80?text=Kein+Bild"
+          }
+          alt=""
+        />
+
         <div className={styles.modulInfo}>
          <h3 className={styles.modulName}>{modul.name}</h3>
          <p className={styles.professor}>{modul.professor}</p>
@@ -48,12 +61,20 @@ function ModulKarte({
         <button
           type="button"
           className={styles.bewerbenButton}
-          onClick={onBewerben}
-          disabled={istBeworben}
+          onClick={
+            kannVerschobenWerden ? onVerschieben : onBewerben
+          }
+          disabled={istBeworben && !kannVerschobenWerden}
         >
-          {istBeworben 
-           ?"Bereits beworben" 
-           : "Jetzt Bewerben"
+          {istBeworben
+            ? kannVerschobenWerden
+              ? `Bereits in ${beworbenerBereichName} beworben, hierher verschieben?`
+              : istImAktuellenBereich
+                ? "Bereits hier beworben"
+                : beworbenerBereichName
+                  ? `Bereits in ${beworbenerBereichName} beworben`
+                  : "Bereits beworben"
+            : "Jetzt Bewerben"
           }
         </button>
       </div>

@@ -71,6 +71,10 @@
   border-color: #00a9ce;
   outline: 2px solid rgba(0, 169, 206, 0.18);
 }
+.feld textarea.textareaFehlt {
+  background-color: #fbe9ec;
+  border-color: #d0364f;
+}
 .pflicht {
   color: red;
 }

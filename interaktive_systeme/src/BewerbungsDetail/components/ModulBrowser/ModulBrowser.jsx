@@ -7,9 +7,13 @@ import ModulSuche from "../ModulSuche/ModulSuche";
 function ModulBrowser({
   module,
   favoritenIds,
-  beworbeneModulIds,
+  bewerbungen,
+  vertiefungen,
+  aktuellerBereich,
   onToggleFavorit,
   onBewerben,
+  onVerschieben,
+  alleModuleUeberschrift = "Alle Module (inkl. bereits beworben)",
 }) {
   const [aktiveFilter, setAktiveFilter] = useState({
     professor: "",
@@ -61,6 +65,10 @@ const keineSuchtreffer =
 
 const favoritenModule = gefilterteModule.filter(
   (modul) => favoritenIds.includes(modul.id)
+);
+
+const nichtFavoritenModule = gefilterteModule.filter(
+  (modul) => !favoritenIds.includes(modul.id)
 );
 
   function filterAnwenden(filterWerte) {
@@ -131,9 +139,12 @@ const favoritenModule = gefilterteModule.filter(
           <ModulListe
             module={favoritenModule}
             favoritenIds={favoritenIds}
-            beworbeneModulIds={beworbeneModulIds}
+            bewerbungen={bewerbungen}
+            vertiefungen={vertiefungen}
+            aktuellerBereich={aktuellerBereich}
             onToggleFavorit={onToggleFavorit}
             onBewerben={onBewerben}
+            onVerschieben={onVerschieben}
           />
         ) : (
           <p className={styles.leerText}>
@@ -144,20 +155,23 @@ const favoritenModule = gefilterteModule.filter(
 
       <div className={styles.bereich}>
         <h2 className={styles.ueberschrift}>
-          Alle Module (inkl. bereits beworben)
+          {alleModuleUeberschrift}
         </h2>
 
-        {gefilterteModule.length > 0 ? (
+        {nichtFavoritenModule.length > 0 ? (
           <ModulListe
-            module={gefilterteModule}
+            module={nichtFavoritenModule}
             favoritenIds={favoritenIds}
-            beworbeneModulIds={beworbeneModulIds}
+            bewerbungen={bewerbungen}
+            vertiefungen={vertiefungen}
+            aktuellerBereich={aktuellerBereich}
             onToggleFavorit={onToggleFavorit}
             onBewerben={onBewerben}
+            onVerschieben={onVerschieben}
           />
         ) : (
           <p className={styles.leerText}>
-            Keine Module gefunden. Ändere deine Filter oder Suche.
+            Keine weiteren Module gefunden. Ändere deine Filter oder Suche.
           </p>
         )}
       </div>
