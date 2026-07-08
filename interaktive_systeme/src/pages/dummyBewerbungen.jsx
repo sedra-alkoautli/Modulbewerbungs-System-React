@@ -5,7 +5,7 @@ const dummyBewerbungen = [
         matrikel: "123456",
         motivation: "Ich interessiere mich besonders für Robotik.",
         gruppe: "Mit Lisa Müller",
-        angenommen: true
+        angenommen: false
     },
     {
         id: 2,

@@ -37,10 +37,7 @@ function BewerbungsKarte({
     zeigeEntscheidung &&
     (bewerbung.status === "angenommen" ||
       Boolean(modul.automatischZusagen));
-  const istAbgelehnt =
-    zeigeEntscheidung &&
-    !istAngenommen &&
-    bewerbung.status === "abgelehnt";
+  const istAbgelehnt = zeigeEntscheidung && !istAngenommen;
   const istEntschieden = istAngenommen || istAbgelehnt;
 
   function zuMotivationsschreibenSpringen() {
