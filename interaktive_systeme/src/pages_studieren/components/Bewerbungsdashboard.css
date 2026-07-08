@@ -23,3 +23,60 @@
   margin: 0 0 16px;
   font-size: 32px;
 }
+
+.vor-phase-kopf {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 18px 24px 0;
+  background-color: #ffffff;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.vor-phase-kopf h1 {
+  margin: 0 0 16px;
+  font-size: 32px;
+}
+
+.vor-phase-kopfzeile {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.vor-phase-zurueck-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid #d9e0e5;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #333333;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.vor-phase-zurueck-button:hover {
+  background-color: #e8f4ff;
+  color: #007c99;
+  border-color: #00a9ce;
+}
+
+.vor-phase-hinweis {
+  flex: 1 1 320px;
+  max-width: 640px;
+  padding: 14px 16px;
+  border: 1px solid #b9d6f2;
+  border-radius: 10px;
+  background-color: #eaf3fd;
+  color: #1c3a5e;
+  font-size: 14px;
+  line-height: 1.4;
+}

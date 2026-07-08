@@ -57,38 +57,60 @@ function StartSeite() {
                 </button>
             </div>
 
-            <div>
+            <div className="phasen-auswahl">
+                <p className="phasen-titel">
+                    Aktueller Stand im Bewerbungsprozess
+                </p>
 
-                <label>
-                    <input
-                        type="radio"
-                        value="vor"
-                        checked={bewerbungsphase === "vor"}
-                        onChange={(e) => setBewerbungsphase(e.target.value)}
-                    />
-                    Vor der Bewerbungsphase
-                </label>
+                <div className="phasen-optionen">
+                    <label
+                        className={
+                            bewerbungsphase === "vor"
+                                ? "phasen-option phasen-option-aktiv"
+                                : "phasen-option"
+                        }
+                    >
+                        <input
+                            type="radio"
+                            value="vor"
+                            checked={bewerbungsphase === "vor"}
+                            onChange={(e) => setBewerbungsphase(e.target.value)}
+                        />
+                        Vor der Bewerbungsphase
+                    </label>
 
-                <label>
-                    <input
-                        type="radio"
-                        value="laufend"
-                        checked={bewerbungsphase === "laufend"}
-                        onChange={(e) => setBewerbungsphase(e.target.value)}
-                    />
-                    Während der Bewerbungsphase
-                </label>
+                    <label
+                        className={
+                            bewerbungsphase === "laufend"
+                                ? "phasen-option phasen-option-aktiv"
+                                : "phasen-option"
+                        }
+                    >
+                        <input
+                            type="radio"
+                            value="laufend"
+                            checked={bewerbungsphase === "laufend"}
+                            onChange={(e) => setBewerbungsphase(e.target.value)}
+                        />
+                        Während der Bewerbungsphase
+                    </label>
 
-                <label>
-                    <input
-                        type="radio"
-                        value="nach"
-                        checked={bewerbungsphase === "nach"}
-                        onChange={(e) => setBewerbungsphase(e.target.value)}
-                    />
-                    Nach der Bewerbungsphase
-                </label>
-
+                    <label
+                        className={
+                            bewerbungsphase === "nach"
+                                ? "phasen-option phasen-option-aktiv"
+                                : "phasen-option"
+                        }
+                    >
+                        <input
+                            type="radio"
+                            value="nach"
+                            checked={bewerbungsphase === "nach"}
+                            onChange={(e) => setBewerbungsphase(e.target.value)}
+                        />
+                        Nach der Bewerbungsphase
+                    </label>
+                </div>
             </div>
 
         </div>

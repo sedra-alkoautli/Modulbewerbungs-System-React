@@ -4,6 +4,7 @@ import styles from "./BewerbungsListe.module.css";
 function BewerbungsListe({
   bewerbungen,
   module,
+  gesperrt,
   onFeldAendern,
   onZurueckziehen,
   onPrioritaetAendern,
@@ -30,6 +31,7 @@ function BewerbungsListe({
             key={bewerbung.id}
             bewerbung={bewerbung}
             modul={modul}
+            gesperrt={gesperrt}
             onFeldAendern={onFeldAendern}
             onZurueckziehen={onZurueckziehen}
             onPrioritaetAendern={onPrioritaetAendern}

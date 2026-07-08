@@ -7,6 +7,7 @@ function ModulListe({
   bewerbungen,
   vertiefungen,
   aktuellerBereich,
+  bewerbenAnzeigen = true,
   onToggleFavorit,
   onBewerben,
   onVerschieben,
@@ -47,13 +48,19 @@ function ModulListe({
             beworbenerBereichName={beworbenerBereichName}
             kannVerschobenWerden={kannVerschobenWerden}
             istImAktuellenBereich={istImAktuellenBereich}
+            bewerbenAnzeigen={bewerbenAnzeigen}
             onToggleFavorit={() => onToggleFavorit(modul.id)}
-            onBewerben={() => onBewerben(modul)}
-            onVerschieben={() =>
-              onVerschieben(
-                bestehendeBewerbung.id,
-                aktuellerBereich
-              )
+            onBewerben={
+              onBewerben ? () => onBewerben(modul) : undefined
+            }
+            onVerschieben={
+              onVerschieben
+                ? () =>
+                    onVerschieben(
+                      bestehendeBewerbung.id,
+                      aktuellerBereich
+                    )
+                : undefined
             }
           />
         );

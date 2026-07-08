@@ -261,6 +261,28 @@ function App() {
     );
   }
 
+  // Nimmt eine Bewerbung an und lehnt automatisch alle anderen
+  // Bewerbungen der/des Studierenden ab (vereinfachte Demo-Logik).
+  function bewerbungAnnehmen(bewerbungId) {
+    setBewerbungen((alteBewerbungen) =>
+      alteBewerbungen.map((bewerbung) =>
+        bewerbung.id === bewerbungId
+          ? { ...bewerbung, status: "angenommen" }
+          : { ...bewerbung, status: "abgelehnt" }
+      )
+    );
+  }
+
+  function bewerbungAnnahmeZuruecknehmen(bewerbungId) {
+    setBewerbungen((alteBewerbungen) =>
+      alteBewerbungen.map((bewerbung) =>
+        bewerbung.id === bewerbungId
+          ? { ...bewerbung, status: "entwurf" }
+          : bewerbung
+      )
+    );
+  }
+
   return (
     <BrowserRouter>
       <AngeboteProvider>
@@ -272,7 +294,6 @@ function App() {
           element={
             <Overview
               bewerbungen={bewerbungen}
-              onHinzufuegen={bewerbungHinzufuegen}
               onPrioritaetAendern={bewerbungPrioritaetAendern}
               vertiefungen={vertiefungen}
               onBereichSpaeterVerschieben={bereichSpaeterVerschieben}
@@ -291,7 +312,15 @@ function App() {
           <Route path="/erstellteModule" element={<ErstellteModule />} />
           <Route
             path="/bewerbungen/:id"
-            element={<Bewerbungen bewerbungen={bewerbungen} />}
+            element={
+              <Bewerbungen
+                bewerbungen={bewerbungen}
+                onAnnehmen={bewerbungAnnehmen}
+                onAnnahmeZuruecknehmen={
+                  bewerbungAnnahmeZuruecknehmen
+                }
+              />
+            }
           />
           <Route path="/BewerbungsDetail"
           element={

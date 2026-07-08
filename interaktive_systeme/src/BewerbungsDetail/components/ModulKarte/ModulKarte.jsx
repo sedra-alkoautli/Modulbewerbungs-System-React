@@ -14,6 +14,7 @@ function ModulKarte({
   beworbenerBereichName,
   kannVerschobenWerden,
   istImAktuellenBereich,
+  bewerbenAnzeigen = true,
   onToggleFavorit,
   onBewerben,
   onVerschieben,
@@ -58,25 +59,27 @@ function ModulKarte({
           Details &gt;
       </button>
 
-        <button
-          type="button"
-          className={styles.bewerbenButton}
-          onClick={
-            kannVerschobenWerden ? onVerschieben : onBewerben
-          }
-          disabled={istBeworben && !kannVerschobenWerden}
-        >
-          {istBeworben
-            ? kannVerschobenWerden
-              ? `Bereits in ${beworbenerBereichName} beworben, hierher verschieben?`
-              : istImAktuellenBereich
-                ? "Bereits hier beworben"
-                : beworbenerBereichName
-                  ? `Bereits in ${beworbenerBereichName} beworben`
-                  : "Bereits beworben"
-            : "Jetzt Bewerben"
-          }
-        </button>
+        {bewerbenAnzeigen && (
+          <button
+            type="button"
+            className={styles.bewerbenButton}
+            onClick={
+              kannVerschobenWerden ? onVerschieben : onBewerben
+            }
+            disabled={istBeworben && !kannVerschobenWerden}
+          >
+            {istBeworben
+              ? kannVerschobenWerden
+                ? `Bereits in ${beworbenerBereichName} beworben, hierher verschieben?`
+                : istImAktuellenBereich
+                  ? "Bereits hier beworben"
+                  : beworbenerBereichName
+                    ? `Bereits in ${beworbenerBereichName} beworben`
+                    : "Bereits beworben"
+              : "Jetzt Bewerben"
+            }
+          </button>
+        )}
       </div>
     </article>
 

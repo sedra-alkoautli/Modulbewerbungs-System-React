@@ -38,6 +38,28 @@
   color: #007c99;
   border-color: #00a9ce;
 }
+.kopfzeile {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.kopfzeile .zurueckButton {
+  margin-bottom: 0;
+}
+.phasenHinweis {
+  flex: 1 1 320px;
+  max-width: 640px;
+  padding: 14px 16px;
+  border: 1px solid #b9d6f2;
+  border-radius: 10px;
+  background-color: #eaf3fd;
+  color: #1c3a5e;
+  font-size: 14px;
+  line-height: 1.4;
+}
 .inhalt {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

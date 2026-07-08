@@ -3,7 +3,7 @@ import { useState } from "react";
 import dummyBewerbungen from "./dummyBewerbungen";
 import "./Bewerbungen.css";
 
-function Bewerbungen({ bewerbungen: eigeneBewerbungen }) {
+function Bewerbungen({ bewerbungen: eigeneBewerbungen, onAnnehmen, onAnnahmeZuruecknehmen }) {
 
     const { id } = useParams();
     const navigate = useNavigate();
@@ -11,9 +11,14 @@ function Bewerbungen({ bewerbungen: eigeneBewerbungen }) {
     // Modul laden
     const modules = JSON.parse(localStorage.getItem("modules") || "[]");
     const modul = modules.find(m => m.id === id);
+    const automatischZusagen = Boolean(modul?.bewerbung?.automatischZusagen);
 
     // Eigene Bewerbung(en) für dieses Modul in die gleiche
-    // Darstellungsform wie dummyBewerbungen bringen.
+    // Darstellungsform wie dummyBewerbungen bringen. Der Status
+    // kommt direkt aus dem geteilten App-State, damit eine Annahme
+    // sich auch auf der Studierenden-Seite widerspiegelt. Ist
+    // "automatisch zusagen" aktiv, gilt die Bewerbung immer als
+    // angenommen.
     const eigeneBewerbungenFuerModul = (eigeneBewerbungen ?? [])
         .filter(b => b.modulId === id)
         .map(b => ({
@@ -23,13 +28,12 @@ function Bewerbungen({ bewerbungen: eigeneBewerbungen }) {
             motivation: b.motivationsschreiben,
             gruppe: b.gruppenwunsch || "Kein Gruppenwunsch",
             agbAkzeptiert: b.agbAkzeptiert,
-            angenommen: false
+            angenommen: b.status === "angenommen" || automatischZusagen
         }));
 
-    const [bewerbungen, setBewerbungen] = useState([
-        ...dummyBewerbungen,
-        ...eigeneBewerbungenFuerModul
-    ]);
+    const [dummyState, setDummyState] = useState(dummyBewerbungen);
+
+    const bewerbungen = [...dummyState, ...eigeneBewerbungenFuerModul];
 
     if (!modul) {
         return (
@@ -60,7 +64,24 @@ function Bewerbungen({ bewerbungen: eigeneBewerbungen }) {
 
 
     const toggleAnnahme = (id) => {
-        setBewerbungen(prev =>
+        const eigeneBewerbung = eigeneBewerbungenFuerModul.find(
+            b => b.id === id
+        );
+
+        // Eigene Bewerbung: Annahme im geteilten App-State
+        // pflegen, damit alle anderen Bewerbungen automatisch
+        // abgelehnt werden (Demo-Logik).
+        if (eigeneBewerbung) {
+            if (eigeneBewerbung.angenommen) {
+                onAnnahmeZuruecknehmen(id);
+            } else {
+                onAnnehmen(id);
+            }
+            return;
+        }
+
+        // Dummy-Bewerbung: nur lokale Anzeige umschalten.
+        setDummyState(prev =>
             prev.map(b =>
                 b.id === id
                     ? { ...b, angenommen: !b.angenommen }

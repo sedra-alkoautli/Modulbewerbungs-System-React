@@ -35,6 +35,11 @@ function BewerbungsDetail({
     ...convertCreatedModulesToBrowserModules(erstellteModule),
   ];
 
+  const bewerbungsphase =
+    localStorage.getItem("bewerbungsphase") || "vor";
+
+  const gesperrt = bewerbungsphase !== "laufend";
+
   const tabs = vertiefungen
     .filter((vertiefung) => vertiefung.status === "offen")
     .map((vertiefung) => ({
@@ -70,6 +75,15 @@ function BewerbungsDetail({
   }, [location.state]);
 
   function bewerbungStarten(modul) {
+  if (gesperrt) {
+    window.alert(
+      bewerbungsphase === "vor"
+        ? "Die Bewerbungsphase hat noch nicht begonnen. Bewerbungen sind aktuell nicht möglich."
+        : "Die Bewerbungsphase wurde beendet. Es sind keine Änderungen an den Bewerbungen mehr möglich."
+    );
+    return;
+  }
+
   const bereitsBeworben = bewerbungen.some(
     (bewerbung) =>
       bewerbung.modulId === modul.id
@@ -194,15 +208,30 @@ const sichtbareBewerbungen = bewerbungen.filter(
     tabs.find((tab) => tab.id === aktiverBereich)?.label ||
     "";
 
+  const phasenHinweis =
+    bewerbungsphase === "vor"
+      ? "Die Bewerbungsphase hat noch nicht begonnen. Es sind aktuell keine Bewerbungen möglich."
+      : bewerbungsphase === "nach"
+        ? "Die Bewerbungsphase wurde beendet, es findet nun die Zuteilungsphase statt. Es sind keine Änderungen an den Bewerbungen mehr möglich."
+        : null;
+
   return (
     <main className={styles.page}>
-      <button
-        type="button"
-        className={styles.zurueckButton}
-        onClick={() => navigate("/Overview")}
-      >
-        ‹ Zurück zur Übersicht
-      </button>
+      <div className={styles.kopfzeile}>
+        <button
+          type="button"
+          className={styles.zurueckButton}
+          onClick={() => navigate("/Overview")}
+        >
+          ‹ Zurück zur Übersicht
+        </button>
+
+        {phasenHinweis && (
+          <div className={styles.phasenHinweis}>
+            {phasenHinweis}
+          </div>
+        )}
+      </div>
 
       <h1>Meine Wahlangebote</h1>
 
@@ -219,6 +248,7 @@ const sichtbareBewerbungen = bewerbungen.filter(
           <BewerbungsListe
             bewerbungen={sichtbareBewerbungen}
             module={alleModule}
+            gesperrt={gesperrt}
             onFeldAendern={bewerbungsFeldAendern}
             onZurueckziehen={bewerbungZurueckziehen}
             onPrioritaetAendern={
@@ -228,6 +258,7 @@ const sichtbareBewerbungen = bewerbungen.filter(
 
           <div className={styles.speichernBereich}>
             <SpeichernButton
+              gesperrt={gesperrt}
               onSpeichern={bewerbungenSpeichern}
             />
 

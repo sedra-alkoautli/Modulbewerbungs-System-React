@@ -35,6 +35,7 @@ export function convertCreatedModuleToBrowserModule(modul) {
         benoetigtMotivationsschreiben: Boolean(bewerbung.motivationsschreiben),
         benoetigtGruppenwunsch: Boolean(bewerbung.gruppenwunsch),
         agbAktiv: Boolean(bewerbung.agbAktiv),
+        automatischZusagen: Boolean(bewerbung.automatischZusagen),
         agbText: bewerbung.agbText || "",
         kurzBeschreibung: beschreibung.kurzbeschreibung || "",
         langBeschreibung: beschreibung.langbeschreibung || "",

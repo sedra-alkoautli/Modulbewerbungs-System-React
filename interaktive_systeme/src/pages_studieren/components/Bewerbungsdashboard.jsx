@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import Bewerbungsmatrix from "./Bewerbungsmatrix";
 import ModulBrowser from "../../BewerbungsDetail/components/ModulBrowser/ModulBrowser";
 import { mockModules } from "../../BewerbungsDetail/data/mockModules.js";
@@ -7,7 +8,6 @@ import "./Bewerbungsdashboard.css";
 
 function Bewerbungsdashboard({
   bewerbungen,
-  onHinzufuegen,
   onPrioritaetAendern,
   vertiefungen,
   onBereichSpaeterVerschieben,
@@ -15,6 +15,8 @@ function Bewerbungsdashboard({
   onBereichAlsBestandenMarkieren,
   onBereichAlsNichtBestandenMarkieren,
 }) {
+  const navigate = useNavigate();
+
   const { favoritenIds, favoritWechseln } = useFavoriten([
     "software-architektur",
   ]);
@@ -28,83 +30,51 @@ function Bewerbungsdashboard({
     ...convertCreatedModulesToBrowserModules(erstellteModule),
   ];
 
-  function bewerbungStarten(modul) {
-    const bereitsBeworben = bewerbungen.some(
-      (bewerbung) => bewerbung.modulId === modul.id
-    );
+  const bewerbungsphase =
+    localStorage.getItem("bewerbungsphase") || "vor";
 
-    if (bereitsBeworben) {
-      window.alert(
-        "Für dieses Modul existiert bereits eine Bewerbung."
-      );
-      return;
-    }
-
-    const passenderBereich = modul.bereich?.find((bereichId) =>
-      vertiefungen.some(
-        (vertiefung) =>
-          vertiefung.id === bereichId &&
-          vertiefung.status === "offen"
-      )
-    );
-
-    // Fällt kein definierter Bereich mit einem offenen Bereich
-    // zusammen (z.B. bei über /newModule erstellten Modulen ohne
-    // passende Zuordnung), auf den ersten offenen Bereich ausweichen,
-    // damit sich trotzdem beworben werden kann.
-    const zielBereich =
-      passenderBereich ??
-      vertiefungen.find((vertiefung) => vertiefung.status === "offen")?.id;
-
-    if (!zielBereich) {
-      window.alert(
-        "Für dieses Modul ist aktuell kein offener Bereich verfügbar."
-      );
-      return;
-    }
-
-    const bewerbungenImBereich = bewerbungen.filter(
-      (bewerbung) => bewerbung.vertiefung === zielBereich
-    );
-
-    const naechstePrioritaet =
-      Math.max(
-        0,
-        ...bewerbungenImBereich.map(
-          (bewerbung) => bewerbung.prioritaet
-        )
-      ) + 1;
-
-    const neueBewerbung = {
-      id: `bewerbung-${modul.id}-${Date.now()}`,
-      modulId: modul.id,
-      vertiefung: zielBereich,
-      prioritaet: naechstePrioritaet,
-      motivationsschreiben: "",
-      gruppenwunsch: "",
-      agbAkzeptiert: false,
-      status: "entwurf",
-    };
-
-    onHinzufuegen(neueBewerbung);
-  }
+  const vorPhase = bewerbungsphase === "vor";
 
   return (
     <div className="bewerbungsdashboard">
-      <Bewerbungsmatrix
-        module={alleModule}
-        bewerbungen={bewerbungen}
-        onPrioritaetAendern={onPrioritaetAendern}
-        vertiefungen={vertiefungen}
-        onBereichSpaeterVerschieben={onBereichSpaeterVerschieben}
-        onBereichReaktivieren={onBereichReaktivieren}
-        onBereichAlsBestandenMarkieren={
-          onBereichAlsBestandenMarkieren
-        }
-        onBereichAlsNichtBestandenMarkieren={
-          onBereichAlsNichtBestandenMarkieren
-        }
-      />
+      {vorPhase ? (
+        <div className="vor-phase-kopf">
+          <div className="vor-phase-kopfzeile">
+            <button
+              type="button"
+              className="vor-phase-zurueck-button"
+              onClick={() => navigate("/")}
+            >
+              ‹ Zurück zum Hauptmenü
+            </button>
+
+            <div className="vor-phase-hinweis">
+              Die Bewerbungsphase hat noch nicht begonnen. Es
+              sind aktuell keine Bewerbungen möglich. Du kannst
+              dir aber schon einen Überblick über die Module
+              verschaffen und Favoriten markieren.
+            </div>
+          </div>
+
+          <h1>Module für das kommende Semester</h1>
+        </div>
+      ) : (
+        <Bewerbungsmatrix
+          module={alleModule}
+          bewerbungen={bewerbungen}
+          onPrioritaetAendern={onPrioritaetAendern}
+          vertiefungen={vertiefungen}
+          bewerbungsphase={bewerbungsphase}
+          onBereichSpaeterVerschieben={onBereichSpaeterVerschieben}
+          onBereichReaktivieren={onBereichReaktivieren}
+          onBereichAlsBestandenMarkieren={
+            onBereichAlsBestandenMarkieren
+          }
+          onBereichAlsNichtBestandenMarkieren={
+            onBereichAlsNichtBestandenMarkieren
+          }
+        />
+      )}
 
       <div className="module-uebersicht">
         <h1>Alle Module</h1>
@@ -114,8 +84,8 @@ function Bewerbungsdashboard({
           favoritenIds={favoritenIds}
           bewerbungen={bewerbungen}
           vertiefungen={vertiefungen}
+          bewerbenAnzeigen={false}
           onToggleFavorit={favoritWechseln}
-          onBewerben={bewerbungStarten}
         />
       </div>
     </div>

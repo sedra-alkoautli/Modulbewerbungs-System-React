@@ -3,6 +3,7 @@ import styles from "./BewerbungsKarte.module.css";
 function BewerbungsKarte({
   bewerbung,
   modul,
+  gesperrt,
   onFeldAendern,
   onZurueckziehen,
   onPrioritaetAendern,
@@ -38,7 +39,7 @@ function BewerbungsKarte({
   <div className={styles.pfeile}>
     <button
       type="button"
-      disabled={istErsteBewerbung}
+      disabled={istErsteBewerbung || gesperrt}
       onClick={() =>
         onPrioritaetAendern(bewerbung.id, "hoch")
       }
@@ -50,7 +51,7 @@ function BewerbungsKarte({
 
     <button
       type="button"
-      disabled={istLetzteBewerbung}
+      disabled={istLetzteBewerbung || gesperrt}
       onClick={() =>
         onPrioritaetAendern(bewerbung.id, "runter")
       }
@@ -80,6 +81,7 @@ function BewerbungsKarte({
             value={bewerbung.motivationsschreiben}
             maxLength={1000}
             placeholder="Schreiben Sie hier, warum Sie sich für dieses Modul interessieren"
+            disabled={gesperrt}
             onChange={(event) =>
               onFeldAendern(
                 bewerbung.id,
@@ -104,6 +106,7 @@ function BewerbungsKarte({
             value={bewerbung.gruppenwunsch}
             maxLength={255}
             placeholder="Optionalen Gruppenwunsch eingeben"
+            disabled={gesperrt}
             onChange={(event) =>
               onFeldAendern(
                 bewerbung.id,
@@ -138,6 +141,7 @@ function BewerbungsKarte({
             <input
               type="checkbox"
               checked={bewerbung.agbAkzeptiert}
+              disabled={gesperrt}
               onChange={(event) =>
                 onFeldAendern(
                   bewerbung.id,
@@ -155,6 +159,7 @@ function BewerbungsKarte({
         <button
           type="button"
           className={styles.zurueckziehenButton}
+          disabled={gesperrt}
           onClick={() => onZurueckziehen(bewerbung.id)}
         >
           Zurückziehen

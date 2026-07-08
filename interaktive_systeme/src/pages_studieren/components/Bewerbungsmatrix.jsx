@@ -11,6 +11,8 @@ function BewerbungsKarte({
   module,
   istErste,
   istLetzte,
+  gesperrt,
+  zeigeEntscheidung,
   onPrioritaetAendern,
 }) {
   const navigate = useNavigate();
@@ -31,6 +33,16 @@ function BewerbungsKarte({
   const agbFehlt =
     Boolean(modul.agbAktiv) && !bewerbung.agbAkzeptiert;
 
+  const istAngenommen =
+    zeigeEntscheidung &&
+    (bewerbung.status === "angenommen" ||
+      Boolean(modul.automatischZusagen));
+  const istAbgelehnt =
+    zeigeEntscheidung &&
+    !istAngenommen &&
+    bewerbung.status === "abgelehnt";
+  const istEntschieden = istAngenommen || istAbgelehnt;
+
   function zuMotivationsschreibenSpringen() {
     navigate("/BewerbungsDetail", {
       state: {
@@ -40,21 +52,27 @@ function BewerbungsKarte({
     });
   }
 
+  const kartenKlassen = ["bewerbungs-karte"];
+
+  if (motivationsschreibenFehlt || agbFehlt) {
+    kartenKlassen.push("fehler");
+  }
+
+  if (istAngenommen) {
+    kartenKlassen.push("angenommen");
+  } else if (istAbgelehnt) {
+    kartenKlassen.push("abgelehnt");
+  }
+
   return (
-    <div
-      className={
-        motivationsschreibenFehlt || agbFehlt
-          ? "bewerbungs-karte fehler"
-          : "bewerbungs-karte"
-      }
-    >
+    <div className={kartenKlassen.join(" ")}>
       <div className="karten-titel">
         {modul.name}
 
         <div className="karten-pfeile">
           <button
             type="button"
-            disabled={istErste}
+            disabled={istErste || gesperrt || istEntschieden}
             onClick={() =>
               onPrioritaetAendern(bewerbung.id, "hoch")
             }
@@ -66,7 +84,7 @@ function BewerbungsKarte({
 
           <button
             type="button"
-            disabled={istLetzte}
+            disabled={istLetzte || gesperrt || istEntschieden}
             onClick={() =>
               onPrioritaetAendern(bewerbung.id, "runter")
             }
@@ -77,6 +95,18 @@ function BewerbungsKarte({
           </button>
         </div>
       </div>
+
+      {istAngenommen && (
+        <p className="karten-status-hinweis">
+          Du wurdest angenommen!
+        </p>
+      )}
+
+      {istAbgelehnt && (
+        <p className="karten-status-hinweis">
+          Du wurdest leider nicht angenommen
+        </p>
+      )}
 
       {motivationsschreibenFehlt && (
         <button
@@ -101,7 +131,7 @@ function BewerbungsKarte({
   );
 }
 
-function SpaltenKopf({ titel, bereich, onSpaeterVerschieben }) {
+function SpaltenKopf({ titel, bereich, gesperrt, onSpaeterVerschieben }) {
   const navigate = useNavigate();
 
   function zuBewerbungsdetailsWechseln() {
@@ -135,6 +165,7 @@ function SpaltenKopf({ titel, bereich, onSpaeterVerschieben }) {
       <button
         type="button"
         className="spaeter-button"
+        disabled={gesperrt}
         onClick={spaeterVerschieben}
       >
         Später bewerben
@@ -146,6 +177,7 @@ function SpaltenKopf({ titel, bereich, onSpaeterVerschieben }) {
 function SeitenListe({
   titel,
   daten,
+  gesperrt,
   onReaktivieren,
   onAlsBestandenMarkieren,
   onAlsNichtBestandenMarkieren,
@@ -167,6 +199,7 @@ function SeitenListe({
                 <button
                   type="button"
                   className="seiten-karte-button-primary"
+                  disabled={gesperrt}
                   onClick={() => onReaktivieren(eintrag.id)}
                 >
                   Jetzt bewerben
@@ -175,6 +208,7 @@ function SeitenListe({
                 <button
                   type="button"
                   className="seiten-karte-button-secondary"
+                  disabled={gesperrt}
                   onClick={() =>
                     onAlsBestandenMarkieren(eintrag.id)
                   }
@@ -188,6 +222,7 @@ function SeitenListe({
               <button
                 type="button"
                 className="seiten-karte-button-secondary"
+                disabled={gesperrt}
                 onClick={() =>
                   onAlsNichtBestandenMarkieren(eintrag.id)
                 }
@@ -207,12 +242,23 @@ function Bewerbungsmatrix({
   bewerbungen,
   onPrioritaetAendern,
   vertiefungen,
+  bewerbungsphase = "laufend",
   onBereichSpaeterVerschieben,
   onBereichReaktivieren,
   onBereichAlsBestandenMarkieren,
   onBereichAlsNichtBestandenMarkieren,
 }) {
   const navigate = useNavigate();
+
+  const gesperrt = bewerbungsphase !== "laufend";
+  const zeigeEntscheidung = bewerbungsphase === "nach";
+
+  const phasenHinweis =
+    bewerbungsphase === "vor"
+      ? "Die Bewerbungsphase hat noch nicht begonnen. Es sind aktuell keine Bewerbungen möglich."
+      : bewerbungsphase === "nach"
+        ? "Die Bewerbungsphase wurde beendet, es findet nun die Zuteilungsphase statt. Es sind keine Änderungen an den Bewerbungen mehr möglich."
+        : null;
 
   const offeneBereiche = vertiefungen.filter(
     (v) => v.status === "offen"
@@ -275,13 +321,19 @@ function Bewerbungsmatrix({
 
   return (
     <div className="matrix-page">
-      <button
-        type="button"
-        className="zurueck-button"
-        onClick={() => navigate("/")}
-      >
-        ‹ Zurück zum Hauptmenü
-      </button>
+      <div className="matrix-kopfzeile">
+        <button
+          type="button"
+          className="zurueck-button"
+          onClick={() => navigate("/")}
+        >
+          ‹ Zurück zum Hauptmenü
+        </button>
+
+        {phasenHinweis && (
+          <div className="phasen-hinweis">{phasenHinweis}</div>
+        )}
+      </div>
 
       <h1>Bewerbungen für dieses Semester</h1>
 
@@ -325,6 +377,7 @@ function Bewerbungsmatrix({
                       <SpaltenKopf
                         titel={name}
                         bereich={id}
+                        gesperrt={gesperrt}
                         onSpaeterVerschieben={
                           onBereichSpaeterVerschieben
                         }
@@ -375,6 +428,8 @@ function Bewerbungsmatrix({
                                 index ===
                                 bewerbungenInBereich.length - 1
                               }
+                              gesperrt={gesperrt}
+                              zeigeEntscheidung={zeigeEntscheidung}
                               onPrioritaetAendern={
                                 onPrioritaetAendern
                               }
@@ -416,6 +471,7 @@ function Bewerbungsmatrix({
           <SeitenListe
             titel="Später/Offen lassen"
             daten={spaeter}
+            gesperrt={gesperrt}
             onReaktivieren={onBereichReaktivieren}
             onAlsBestandenMarkieren={
               onBereichAlsBestandenMarkieren
@@ -425,6 +481,7 @@ function Bewerbungsmatrix({
           <SeitenListe
             titel="Bereits bestanden"
             daten={bestanden}
+            gesperrt={gesperrt}
             onAlsNichtBestandenMarkieren={
               onBereichAlsNichtBestandenMarkieren
             }

@@ -10,6 +10,7 @@ function ModulBrowser({
   bewerbungen,
   vertiefungen,
   aktuellerBereich,
+  bewerbenAnzeigen = true,
   onToggleFavorit,
   onBewerben,
   onVerschieben,
@@ -142,6 +143,7 @@ const nichtFavoritenModule = gefilterteModule.filter(
             bewerbungen={bewerbungen}
             vertiefungen={vertiefungen}
             aktuellerBereich={aktuellerBereich}
+            bewerbenAnzeigen={bewerbenAnzeigen}
             onToggleFavorit={onToggleFavorit}
             onBewerben={onBewerben}
             onVerschieben={onVerschieben}
@@ -165,6 +167,7 @@ const nichtFavoritenModule = gefilterteModule.filter(
             bewerbungen={bewerbungen}
             vertiefungen={vertiefungen}
             aktuellerBereich={aktuellerBereich}
+            bewerbenAnzeigen={bewerbenAnzeigen}
             onToggleFavorit={onToggleFavorit}
             onBewerben={onBewerben}
             onVerschieben={onVerschieben}

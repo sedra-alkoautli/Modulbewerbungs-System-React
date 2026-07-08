@@ -3,7 +3,6 @@ import Bewerbungsdashboard from "../components/Bewerbungsdashboard";
 
 function Overview({
   bewerbungen,
-  onHinzufuegen,
   onPrioritaetAendern,
   vertiefungen,
   onBereichSpaeterVerschieben,
@@ -14,7 +13,6 @@ function Overview({
   return (
     <Bewerbungsdashboard
       bewerbungen={bewerbungen}
-      onHinzufuegen={onHinzufuegen}
       onPrioritaetAendern={onPrioritaetAendern}
       vertiefungen={vertiefungen}
       onBereichSpaeterVerschieben={onBereichSpaeterVerschieben}

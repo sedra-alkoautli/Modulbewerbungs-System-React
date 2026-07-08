@@ -1,15 +1,16 @@
 import styles from "./SpeichernButton.module.css";
 
-function SpeichernButton({ onSpeichern }) {
+function SpeichernButton({ gesperrt, onSpeichern }) {
   return (
     <button
       type="button"
       className={styles.button}
+      disabled={gesperrt}
       onClick={onSpeichern}
     >
       Speichern
     </button>
-    
+
   );
 }
 

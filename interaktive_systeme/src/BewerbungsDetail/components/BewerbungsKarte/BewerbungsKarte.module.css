@@ -71,6 +71,15 @@
   border-color: #00a9ce;
   outline: 2px solid rgba(0, 169, 206, 0.18);
 }
+.feld textarea:disabled,
+.feld input:disabled {
+  background-color: #f4f7f9;
+  color: #777777;
+  cursor: not-allowed;
+}
+.agbCheckboxZeile input:disabled {
+  cursor: not-allowed;
+}
 .feld textarea.textareaFehlt {
   background-color: #fbe9ec;
   border-color: #d0364f;
@@ -125,9 +134,13 @@
   font-size: 14px;
   cursor: pointer;
 }
-.zurueckziehenButton:hover {
+.zurueckziehenButton:hover:not(:disabled) {
   background-color: #f3f7f9;
   border-color: #aebbc4;
+}
+.zurueckziehenButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 .prioritaetsBereich {
   display: flex;
