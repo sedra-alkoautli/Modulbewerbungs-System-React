@@ -160,7 +160,7 @@ function Bewerbungen({ bewerbungen: eigeneBewerbungen, onAnnehmen, onAnnahmeZuru
                             </p>
                         )}
 
-                        {!bewerbung.automatischZusagen && bewerbungsphase !== "nach" &&(
+                        {!bewerbung.automatischZusagen && bewerbungsphase !== "laufend" &&(
                         <div className="bewerbung-buttons">
                             <button
                                 className="btn btn-primary"
