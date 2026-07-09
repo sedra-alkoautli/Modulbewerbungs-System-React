@@ -20,23 +20,6 @@ export const mockModules = [
     semester: "Jedes SoSe",
   },
   {
-    id: "interaktive-systeme",
-    name: "Interaktive Systeme",
-    professor: "Prof. Dr. Markus Dahm",
-    studiengang: "Medieninformatik",
-    bereich: ["vertiefungA", "vertiefungB"],
-    kurzBeschreibung: "",
-    langBeschreibung: "",
-    termine: "",
-    ort: "",
-    pruefungsart: "",
-    pruefungsvoraussetzung: "",
-    plaetze: "",
-    bild: "",
-    erstesTreffen: "",
-    semester: "",
-  },
-  {
     id: "kuenstliche-intelligenz",
     name: "D3.1 Einführung Künstliche Intelligenz",
     professor: "Prof. Dr. Dennis Müller",
@@ -68,9 +51,7 @@ export const mockModules = [
     studiengang: "Medieninformatik",
     bereich: [
       "vertiefungA",
-      "vertiefungB",
       "vertiefungC",
-      "vertiefungD",
       "indivVertiefung",
     ],
     kurzBeschreibung:
@@ -112,10 +93,6 @@ export const mockModules = [
     bereich: [
       "medienprojektA",
       "medienprojektB",
-      "vertiefungA",
-      "vertiefungB",
-      "vertiefungC",
-      "vertiefungD",
       "indivVertiefung",
     ],
     kurzBeschreibung:
@@ -159,9 +136,7 @@ export const mockModules = [
     bereich: [
       "medienprojektA",
       "medienprojektB",
-      "vertiefungA",
       "vertiefungB",
-      "vertiefungC",
       "vertiefungD",
       "indivVertiefung",
     ],
@@ -224,7 +199,7 @@ export const mockModules = [
     name: "Seminar: Digital Literacy (and AI Literacy)",
     professor: "Prof. Dr. rer. nat. Michael Marmann, Dipl.-Ing. Björn Nilson",
     studiengang: "Medieninformatik",
-    bereich: ["vertiefungB", "vertiefungD"],
+    bereich: ["vertiefungB", "vertiefungD", "medienprojektA", "medienprojektB"],
     kurzBeschreibung:
       'Das Seminar "Digital Literacy (and AI Literacy)" widmet sich den Herausforderungen der digitalen Wissensgesellschaft. In diesem Semester behandeln wir Themen speziell im Umfeld von "Synthetic Media Makerspaces".',
     langBeschreibung:
@@ -247,10 +222,6 @@ export const mockModules = [
     bereich: [
       "medienprojektA",
       "medienprojektB",
-      "vertiefungA",
-      "vertiefungB",
-      "vertiefungC",
-      "vertiefungD",
       "indivVertiefung",
     ],
     kurzBeschreibung:
@@ -294,11 +265,7 @@ export const mockModules = [
     bereich: [
       "medienprojektA",
       "medienprojektB",
-      "vertiefungA",
-      "vertiefungB",
-      "vertiefungC",
-      "vertiefungD",
-      "indivVertiefung",
+      "indivVertiefung"
     ],
     kurzBeschreibung:
       "Creatures versteht Kreaturen nicht als Figuren, sondern als Systeme und Erfahrungsräume. Im Zentrum des Projektkurses steht die Frage, wie sich künstliche Lebensformen in digitalen und hybriden Räumen entwerfen, modellieren und erfahrbar machen lassen.",
@@ -321,9 +288,7 @@ export const mockModules = [
     professor: "Prof. Dr.-Ing. Sina Mostafawy",
     studiengang: "Medieninformatik",
     bereich: [
-      "vertiefungA",
       "vertiefungB",
-      "vertiefungC",
       "vertiefungD",
       "indivVertiefung",
     ],
@@ -350,9 +315,7 @@ export const mockModules = [
     bereich: [
       "medienprojektA",
       "medienprojektB",
-      "vertiefungA",
       "vertiefungB",
-      "vertiefungC",
       "vertiefungD",
       "indivVertiefung",
     ],
@@ -398,10 +361,6 @@ export const mockModules = [
       "informatikprojekt2",
       "medienprojektA",
       "medienprojektB",
-      "vertiefungA",
-      "vertiefungB",
-      "vertiefungC",
-      "vertiefungD",
       "indivVertiefung",
     ],
     kurzBeschreibung:
@@ -425,9 +384,7 @@ export const mockModules = [
       "Prof. Dr.-Ing. Jörg Becker-Schweitzer, M.A. B.Sc. B.Eng. Christopher Antes",
     studiengang: "Medieninformatik",
     bereich: [
-      "vertiefungA",
       "vertiefungB",
-      "vertiefungC",
       "vertiefungD",
       "indivVertiefung",
     ],
@@ -453,10 +410,6 @@ export const mockModules = [
     bereich: [
       "medienprojektA",
       "medienprojektB",
-      "vertiefungA",
-      "vertiefungB",
-      "vertiefungC",
-      "vertiefungD",
       "indivVertiefung",
     ],
     kurzBeschreibung:
@@ -523,10 +476,6 @@ export const mockModules = [
       "informatikprojekt2",
       "medienprojektA",
       "medienprojektB",
-      "vertiefungA",
-      "vertiefungB",
-      "vertiefungC",
-      "vertiefungD",
       "indivVertiefung",
     ],
     kurzBeschreibung: "Wir entwickeln unser eigenes HSD-Spiel mit der GODOT-Engine",
@@ -594,9 +543,7 @@ export const mockModules = [
     bereich: [
       "medienprojektA",
       "medienprojektB",
-      "vertiefungA",
       "vertiefungB",
-      "vertiefungC",
       "vertiefungD",
       "indivVertiefung",
     ],
@@ -622,9 +569,7 @@ export const mockModules = [
     bereich: [
       "medienprojektA",
       "medienprojektB",
-      "vertiefungA",
       "vertiefungB",
-      "vertiefungC",
       "vertiefungD",
       "indivVertiefung",
     ],
@@ -671,9 +616,7 @@ export const mockModules = [
       "informatikprojekt2",
       "medienprojektA",
       "medienprojektB",
-      "vertiefungA",
       "vertiefungB",
-      "vertiefungC",
       "vertiefungD",
       "indivVertiefung",
     ],
@@ -778,10 +721,6 @@ export const mockModules = [
     bereich: [
       "medienprojektA",
       "medienprojektB",
-      "vertiefungA",
-      "vertiefungB",
-      "vertiefungC",
-      "vertiefungD",
       "indivVertiefung",
     ],
     kurzBeschreibung:
